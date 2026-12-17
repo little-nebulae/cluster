@@ -24,6 +24,12 @@
       ],
       "outputs": ["dist/**"],
       "outputLogs": "errors-only"
+    },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "type:check": {
+      "dependsOn": ["transit"]
     }
   }
 }
