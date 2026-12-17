@@ -10,5 +10,15 @@
   "publishConfig": {
     "access": "public",
     "tag": "latest"
+  },
+  "devDependencies": {
+    "@little-nebulae/typescript-config": "workspace:*",
+    "arktype": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "arktype": "^3.0.0",
+    "type-fest": "^6.0.0"
   }
 }

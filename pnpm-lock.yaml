@@ -183,6 +183,12 @@ settings:
 
 catalogs:
   default:
+    arktype:
+      specifier: 3.0.10
+      version: 3.0.10
+    type-fest:
+      specifier: 6.0.3
+      version: 6.0.3
     typescript:
       specifier: 7.1.1-rc
       version: 7.1.1-rc
@@ -206,7 +212,20 @@ importers:
 
   configs/typescript: {}
 
-  libs/core: {}
+  libs/core:
+    devDependencies:
+      '@little-nebulae/typescript-config':
+        specifier: workspace:*
+        version: link:../../configs/typescript
+      arktype:
+        specifier: 'catalog:'
+        version: 3.0.10
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.1-rc
 
 packages:
 
@@ -610,6 +629,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  arktype@3.0.10:
+    resolution: {integrity: sha512-PLhv5s5u3eOzejotzP3m8z0s09BL6bui0jPZdB6UcM4tTUSIa4BdelXoCM8L+fElTzqExMw9XHSQniPSUQ6meg==}
+    hasBin: true
+
   oxfmt@0.83.0:
     resolution: {integrity: sha512-adO1lpcbDm74FxJyBCbVUmYGP7I2mNYk+7nph3lcKVgmRklELS3x2dXVB0Os/tVN3DxY/13bWqGaXxRcKismSA==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -643,9 +666,17 @@ packages:
       vite-plus:
         optional: true
 
+  tagged-tag@1.0.0:
+    resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
+    engines: {node: '>=20'}
+
   tinypool@2.2.0:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
+
+  type-fest@6.0.3:
+    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
+    engines: {node: '>=22'}
 
   typescript@7.1.1-rc:
     resolution: {integrity: sha512-8GBeyPI2xalJAR8T1dyYUyU026yDCUXBxPzApVh4lihpeeNZ2Co5IXx3Wzx8PTwzscvKs/w6akFPJHOXAqjVjA==}
@@ -849,6 +880,8 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.1-rc':
     optional: true
 
+  arktype@3.0.10: {}
+
   oxfmt@0.83.0:
     dependencies:
       tinypool: 2.2.0
@@ -905,7 +938,13 @@ snapshots:
       '@oxlint/binding-win32-x64-msvc': 1.98.0
       oxlint-tsgolint: 7.0.2009
 
+  tagged-tag@1.0.0: {}
+
   tinypool@2.2.0: {}
+
+  type-fest@6.0.3:
+    dependencies:
+      tagged-tag: 1.0.0
 
   typescript@7.1.1-rc:
     optionalDependencies:
