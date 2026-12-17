@@ -1,0 +1,15 @@
+# Dependency settings
+savePrefix: ""
+virtualStoreType: global
+
+# Supply chain attack mitigation
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 1440
+permissions:
+  arktype:
+    skills: false
+  tsdown:
+    skills: false
