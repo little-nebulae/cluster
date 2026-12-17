@@ -11,6 +11,9 @@
     "access": "public",
     "tag": "latest"
   },
+  "scripts": {
+    "build": "tsdown"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/typescript-config": "workspace:*",
