@@ -19,6 +19,9 @@
     "build": "tsdown",
     "type:check": "tsc --noEmit"
   },
+  "dependencies": {
+    "serialize-error": "13.1.0"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
