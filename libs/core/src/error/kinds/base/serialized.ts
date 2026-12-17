@@ -18,3 +18,10 @@ export const SerializedBaseErrorSchema = JsonScope.generic(
   cause: "tCause",
   meta: "tMeta",
 });
+
+export const AnySerializedBaseErrorSchema = SerializedBaseErrorSchema(
+  AnyBaseErrorCodeSchema,
+  JsonScope.resolve("JsonValue"),
+  AnySerializedBaseErrorMetaSchema,
+);
+export type AnySerializedBaseError = typeof AnySerializedBaseErrorSchema.infer;
