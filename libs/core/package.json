@@ -12,8 +12,12 @@
     "tag": "latest"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
+    "@little-nebulae/tsdown-config": "workspace:*",
     "@little-nebulae/typescript-config": "workspace:*",
     "arktype": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:"
   },
