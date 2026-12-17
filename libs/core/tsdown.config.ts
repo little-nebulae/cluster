@@ -1,3 +1,3 @@
-import { createLibConfig } from "@little-nebulae/tsdown-config";
+import { createLibConfig } from "@little-nebulae/cluster-tsdown-config";
 
 export default createLibConfig();
