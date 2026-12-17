@@ -224,7 +224,7 @@ importers:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
         version: 0.18.5
-      '@little-nebulae/typescript-config':
+      '@little-nebulae/cluster-typescript-config':
         specifier: workspace:*
         version: link:../typescript
       publint:
@@ -247,12 +247,12 @@ importers:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
         version: 0.18.5
+      '@little-nebulae/cluster-typescript-config':
+        specifier: workspace:*
+        version: link:../../configs/typescript
       '@little-nebulae/tsdown-config':
         specifier: workspace:*
         version: link:../../configs/tsdown
-      '@little-nebulae/typescript-config':
-        specifier: workspace:*
-        version: link:../../configs/typescript
       arktype:
         specifier: 'catalog:'
         version: 3.0.10

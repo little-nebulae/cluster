@@ -1,5 +1,5 @@
 {
-  "extends": "@little-nebulae/typescript-config/base.json",
+  "extends": "@little-nebulae/cluster-typescript-config/base.json",
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]

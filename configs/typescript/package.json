@@ -1,5 +1,5 @@
 {
-  "name": "@little-nebulae/typescript-config",
+  "name": "@little-nebulae/cluster-typescript-config",
   "version": "0.1.0",
   "files": [
     "src"

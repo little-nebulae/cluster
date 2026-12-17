@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
-    "@little-nebulae/typescript-config": "workspace:*",
+    "@little-nebulae/cluster-typescript-config": "workspace:*",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
