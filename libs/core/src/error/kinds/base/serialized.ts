@@ -1,5 +1,7 @@
 import { type } from "arktype";
 
+import type { JsonValue } from "@/json/types";
+
 import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/code";
 import { JsonScope } from "@/json/schemas";
 
@@ -25,3 +27,13 @@ export const AnySerializedBaseErrorSchema = SerializedBaseErrorSchema(
   AnySerializedBaseErrorMetaSchema,
 );
 export type AnySerializedBaseError = typeof AnySerializedBaseErrorSchema.infer;
+
+export interface SerializedBaseError<
+  TCode extends string,
+  TCause extends JsonValue,
+  TMeta extends AnySerializedBaseErrorMeta,
+> extends AnySerializedBaseError {
+  code: TCode;
+  cause: TCause;
+  meta: TMeta;
+}
