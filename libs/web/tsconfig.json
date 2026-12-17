@@ -1,9 +1,0 @@
-{
-  "extends": "@little-nebulae/cluster-typescript-config/dom.json",
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  },
-  "include": ["src/**/*", "tsdown.config.ts"]
-}
