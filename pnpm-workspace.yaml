@@ -1,3 +1,10 @@
+# Monorepo settings
+disallowWorkspaceCycles: true
+packages:
+  - apps/*
+  - configs/*
+  - libs/*
+
 # Dependency settings
 savePrefix: ""
 virtualStoreType: global
