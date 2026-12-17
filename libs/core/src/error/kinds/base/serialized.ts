@@ -1,0 +1,20 @@
+import { type } from "arktype";
+
+import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/code";
+import { JsonScope } from "@/json/schemas";
+
+export const AnySerializedBaseErrorMetaSchema =
+  JsonScope.type("JsonObject | null");
+export type AnySerializedBaseErrorMeta =
+  typeof AnySerializedBaseErrorMetaSchema.infer;
+
+export const SerializedBaseErrorSchema = JsonScope.generic(
+  ["tCode", AnyBaseErrorCodeSchema],
+  ["tCause", "JsonValue"],
+  ["tMeta", AnySerializedBaseErrorMetaSchema],
+)({
+  "...": type.instanceOf(Error),
+  code: "tCode",
+  cause: "tCause",
+  meta: "tMeta",
+});
