@@ -13,3 +13,6 @@ export * from "@/error/kinds/base/serialized";
 export * from "@/error/kinds/base/class";
 
 export * from "@/error/kinds/unexpected/code";
+export * from "@/error/kinds/unexpected/core";
+export * from "@/error/kinds/unexpected/serialized";
+export * from "@/error/kinds/unexpected/class";
