@@ -4,4 +4,4 @@ export type JsonObject = { [k: string]: JsonValue };
 
 export type JsonArray = JsonValue[];
 
-export type JsonValue = JsonPrimitive | JsonObject;
+export type JsonValue = JsonPrimitive | JsonObject | JsonArray;
