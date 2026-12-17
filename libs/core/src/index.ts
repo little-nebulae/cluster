@@ -1,2 +1,5 @@
+export type * from "@/json/types";
+export * from "@/json/schemas";
+
 export * from "@/error/kinds/base/code";
 export * from "@/error/kinds/base/core";
