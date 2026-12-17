@@ -232,10 +232,13 @@ importers:
         version: 0.3.25
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.1-rc)
+        version: 0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.1-rc)(unrun@0.3.1)
       typescript:
         specifier: 'catalog:'
         version: 7.1.1-rc
+      unrun:
+        specifier: 0.3.1
+        version: 0.3.1
 
   configs/typescript: {}
 
@@ -1023,6 +1026,16 @@ packages:
   unconfig-core@7.5.0:
     resolution: {integrity: sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w==}
 
+  unrun@0.3.1:
+    resolution: {integrity: sha512-onIck/oNnCaytwths1ZVp1LK2Gq2hPoyFhiHebObuUXqR3S0uHuLLaBK8K6mRRgV7Ptip8AnNvaUsgzwWwBZuA==}
+    engines: {node: ^22.13.0 || >=24.0.0}
+    hasBin: true
+    peerDependencies:
+      synckit: ^0.11.11
+    peerDependenciesMeta:
+      synckit:
+        optional: true
+
   validate-npm-package-name@5.0.1:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
@@ -1487,7 +1500,7 @@ snapshots:
 
   tinyps@0.5.2: {}
 
-  tsdown@0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.1-rc):
+  tsdown@0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.1-rc)(unrun@0.3.1):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -1507,6 +1520,7 @@ snapshots:
       '@arethetypeswrong/core': 0.18.5
       publint: 0.3.25
       typescript: 7.1.1-rc
+      unrun: 0.3.1
     transitivePeerDependencies:
       - '@volar/typescript'
       - '@vue/language-core'
@@ -1548,6 +1562,10 @@ snapshots:
     dependencies:
       '@quansync/fs': 1.1.0
       quansync: 1.0.0
+
+  unrun@0.3.1:
+    dependencies:
+      rolldown: 1.5.0
 
   validate-npm-package-name@5.0.1: {}
 
