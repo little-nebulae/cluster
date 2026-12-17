@@ -206,6 +206,8 @@ importers:
 
   configs/typescript: {}
 
+  libs/core: {}
+
 packages:
 
   '@oxfmt/binding-android-arm-eabi@0.83.0':
