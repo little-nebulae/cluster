@@ -26,7 +26,8 @@
       "outputLogs": "errors-only"
     },
     "type:check": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "outputLogs": "errors-only"
     }
   }
 }
