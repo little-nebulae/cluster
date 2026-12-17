@@ -11,7 +11,7 @@
     "unicorn"
   ],
   "options": {
-    "typeAware": true,
+    "typeAware": true
   },
   "rules": {
     "no-shadow": "error",
