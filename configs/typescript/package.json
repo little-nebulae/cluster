@@ -1,4 +1,14 @@
 {
   "name": "@little-nebulae/typescript-config",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "files": [
+    "src/base.json",
+    "src/dom.json",
+    "src/node.json"
+  ],
+  "exports": {
+    "./base.json": "./src/base.json",
+    "./dom.json": "./src/dom.json",
+    "./node.json": "./src/node.json"
+  }
 }
