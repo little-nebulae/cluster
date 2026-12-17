@@ -20,3 +20,5 @@ export const JsonScope: Scope<{
   JsonArray: "JsonValue[]",
   JsonValue: "JsonPrimitive | JsonObject | JsonArray",
 });
+
+export const JsonValueSchema = JsonScope.resolve("JsonValue");

@@ -3,7 +3,7 @@ import { type } from "arktype";
 import type { JsonValue } from "@/json/types";
 
 import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/code";
-import { JsonScope } from "@/json/schemas";
+import { JsonScope, JsonValueSchema } from "@/json/schemas";
 
 export const AnySerializedBaseErrorMetaSchema =
   JsonScope.type("JsonObject | null");
@@ -23,7 +23,7 @@ export const SerializedBaseErrorSchema = JsonScope.generic(
 
 export const AnySerializedBaseErrorSchema = SerializedBaseErrorSchema(
   AnyBaseErrorCodeSchema,
-  JsonScope.resolve("JsonValue"),
+  JsonValueSchema,
   AnySerializedBaseErrorMetaSchema,
 );
 export type AnySerializedBaseError = typeof AnySerializedBaseErrorSchema.infer;
