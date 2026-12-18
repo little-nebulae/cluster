@@ -27,3 +27,8 @@ export interface DetailedFailure<
 export type DetailedResult<TData, TError extends AnyBaseErrorCore> =
   | DetailedSuccess<TData>
   | DetailedFailure<TError>;
+
+export type AsyncDetailedResult<
+  TData,
+  TError extends AnyBaseErrorCore,
+> = Promise<DetailedResult<TData, TError>>;
