@@ -39,3 +39,5 @@ export const NODE_SYSTEM_ERROR_ENUM = {
   Uppercase<string>,
   { CODE: `NODE_${Uppercase<string>}_SYSTEM_ERROR`; ERRNO: number }
 >;
+
+export type NodeSystemErrorEnum = typeof NODE_SYSTEM_ERROR_ENUM;

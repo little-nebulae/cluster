@@ -32,6 +32,7 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
+    "@little-nebulae/cluster-core": "workspace:*",
     "arktype": "^3.0.0",
     "type-fest": "^6.0.0"
   }
