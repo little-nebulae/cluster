@@ -24,7 +24,7 @@ export class NodeSystemError<
   TMeta extends AnySerializedBaseErrorMeta,
 > extends BaseError<
   NodeSystemErrorEnum[TShortCode]["CODE"],
-  NodeSystemErrorCause<NodeSystemErrorEnum[TShortCode]["ERRNO"]>,
+  NodeSystemErrorCause<TShortCode>,
   TMeta
 > {
   readonly code: NodeSystemErrorEnum[TShortCode]["CODE"];
@@ -37,7 +37,7 @@ export class NodeSystemError<
   }: {
     message?: string;
     shortCode: TShortCode;
-    cause: NodeSystemErrorCause<NodeSystemErrorEnum[TShortCode]["ERRNO"]>;
+    cause: NodeSystemErrorCause<TShortCode>;
     meta: TMeta;
   }) {
     super({ message: message ?? cause.message, cause, meta });

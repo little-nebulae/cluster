@@ -3,13 +3,31 @@ import type { ValueOf } from "type-fest";
 import { JsonValueSchema } from "@little-nebulae/cluster-core";
 import { scope, type } from "arktype";
 
+import type { AnyNodeSystemErrorShortCode } from "@/kinds/system/code";
 import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
 
+import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/constants";
+
 export interface NodeSystemErrorCause<
-  TErrno extends ValueOf<NodeSystemErrorEnum>["ERRNO"],
+  TShortCode extends AnyNodeSystemErrorShortCode,
 >
   extends NodeJS.ErrnoException {
-  errno: TErrno;
+  errno: NodeSystemErrorEnum[TShortCode]["ERRNO"];
+}
+
+export function isNodeErrnoException(
+  error: Error,
+): error is NodeJS.ErrnoException {
+  return "errno" in error;
+}
+
+export function isNodeSystemErrorCause<
+  TShortCode extends AnyNodeSystemErrorShortCode,
+>(
+  shortCode: TShortCode,
+  exception: NodeJS.ErrnoException,
+): exception is NodeSystemErrorCause<TShortCode> {
+  return exception.errno === NODE_SYSTEM_ERROR_ENUM[shortCode]["ERRNO"];
 }
 
 const NodeErrnoExceptionScope = scope({
