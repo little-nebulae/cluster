@@ -9,17 +9,15 @@ import {
   serializeUnknownError,
 } from "@little-nebulae/cluster-core";
 
-import type {
-  AnyNodeSystemErrorShortCode,
-  NodeSystemErrorEnum,
-} from "@/kinds/system/core";
+import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
+import type { AnyNodeSystemErrorShortCode } from "@/kinds/system/core";
 import type {
   AnyNodeSystemErrorCause,
   AnySerializedNodeSystemErrorCause,
   SerializedNodeSystemError,
 } from "@/kinds/system/serialized";
 
-import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/core";
+import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/constants";
 
 export interface NodeSystemErrorCause<
   TShortCode extends AnyNodeSystemErrorShortCode,

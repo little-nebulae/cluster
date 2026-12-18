@@ -10,10 +10,8 @@ import { objectValues } from "ts-extras";
 
 import type { AnyNodeSystemErrorCode } from "@/kinds/system/core";
 
-import {
-  AnyNodeSystemErrorCodeSchema,
-  NODE_SYSTEM_ERROR_ENUM,
-} from "@/kinds/system/core";
+import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/constants";
+import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/core";
 import { NodeErrnoExceptionSchema } from "@/utils/errno-exception";
 
 export const AnyNodeSystemErrorCauseSchema = type({
