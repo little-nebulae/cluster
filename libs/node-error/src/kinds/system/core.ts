@@ -12,9 +12,9 @@ import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/code";
 
 const NodeSystemErrorCoreScope = scope({
   BaseErrorCore: BaseErrorCoreSchema,
-  Code: AnyNodeSystemErrorCodeSchema,
-  Meta: AnyBaseErrorMetaSchema,
-  "NodeSystemErrorCore<TCode extends Code, TMeta extends Meta>":
+  AnyCode: AnyNodeSystemErrorCodeSchema,
+  AnyMeta: AnyBaseErrorMetaSchema,
+  "NodeSystemErrorCore<TCode extends AnyCode, TMeta extends AnyMeta>":
     "BaseErrorCore<TCode, TMeta>",
 });
 export const NodeSystemErrorCoreSchema = NodeSystemErrorCoreScope.resolve(
