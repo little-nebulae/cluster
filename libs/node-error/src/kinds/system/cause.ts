@@ -20,3 +20,6 @@ export const NodeErrnoExceptionSchema =
 
 export const SerializedNodeErrnoExceptionSchema =
   NodeErrnoExceptionScope.resolve("SerializedNodeErrnoException");
+
+export const AnySerializedNodeErrnoExceptionSchema =
+  SerializedNodeErrnoExceptionSchema("number");
