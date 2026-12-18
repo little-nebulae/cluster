@@ -22,15 +22,6 @@ export interface NodeSystemErrorCause<
   errno: NodeSystemErrorEnum[TShortCode]["ERRNO"];
 }
 
-export function isNodeSystemErrorCause<
-  TShortCode extends AnyNodeSystemErrorShortCode,
->(
-  shortCode: TShortCode,
-  exception: NodeJS.ErrnoException,
-): exception is NodeSystemErrorCause<TShortCode> {
-  return exception.errno === NODE_SYSTEM_ERROR_ENUM[shortCode]["ERRNO"];
-}
-
 export class NodeSystemError<
   TShortCode extends AnyNodeSystemErrorShortCode,
   TMeta extends AnySerializedBaseErrorMeta,
@@ -55,6 +46,13 @@ export class NodeSystemError<
     super({ message: message ?? cause.message, cause, meta });
     this.name = "NodeSystemError";
     this.code = NODE_SYSTEM_ERROR_ENUM[shortCode].CODE;
+  }
+
+  static isCause<TShortCode extends AnyNodeSystemErrorShortCode>(
+    shortCode: TShortCode,
+    exception: NodeJS.ErrnoException,
+  ): exception is NodeSystemErrorCause<TShortCode> {
+    return exception.errno === NODE_SYSTEM_ERROR_ENUM[shortCode]["ERRNO"];
   }
 
   serialize({
