@@ -6,6 +6,7 @@ import {
   BaseErrorCoreSchema,
 } from "@little-nebulae/cluster-core";
 import { scope, type } from "arktype";
+import { objectValues } from "ts-extras";
 
 import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
 
@@ -17,7 +18,7 @@ export type AnyNodeSystemErrorCode = ValueOf<NodeSystemErrorEnum>["CODE"];
 
 // Code schema
 export const AnyNodeSystemErrorCodeSchema = type.enumerated(
-  ...Object.values(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.CODE),
+  ...objectValues(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.CODE),
 );
 
 // Core schemas
