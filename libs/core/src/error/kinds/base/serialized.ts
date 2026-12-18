@@ -2,7 +2,7 @@ import { type } from "arktype";
 
 import type { JsonValue } from "@/json/types";
 
-import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/code";
+import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/core";
 import { JsonScope, JsonValueSchema } from "@/json/schemas";
 
 export const AnySerializedBaseErrorMetaSchema =

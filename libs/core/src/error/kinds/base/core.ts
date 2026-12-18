@@ -1,6 +1,6 @@
 import { type } from "arktype";
 
-import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/code";
+export const AnyBaseErrorCodeSchema = type("string.nonblank");
 
 export const AnyBaseErrorMetaSchema = type("Record<string, unknown> | null");
 export type AnyBaseErrorMeta = typeof AnyBaseErrorMetaSchema.infer;
