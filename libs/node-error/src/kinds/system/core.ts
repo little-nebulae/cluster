@@ -51,30 +51,14 @@ export const NODE_SYSTEM_ERROR_ENUM = {
 >;
 export type NodeSystemErrorEnum = typeof NODE_SYSTEM_ERROR_ENUM;
 
-// Short code types
-export type AnyNodeSystemErrorShortCode = keyof NodeSystemErrorEnum;
-export type NodeSystemErrorShortCode<
-  TShortCode extends AnyNodeSystemErrorShortCode,
-> = Extract<TShortCode, AnyNodeSystemErrorShortCode>;
-
 // Code types
+export type AnyNodeSystemErrorShortCode = keyof NodeSystemErrorEnum;
 export type AnyNodeSystemErrorCode = ValueOf<NodeSystemErrorEnum>["CODE"];
-export type NodeSystemErrorCode<TCode extends AnyNodeSystemErrorCode> = Extract<
-  TCode,
-  AnyNodeSystemErrorCode
->;
 
-// Code schemas
-const NodeSystemErrorCodeScope = scope({
-  AnyCode: type.enumerated(
-    ...Object.values(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.CODE),
-  ),
-  "Code<TCode extends AnyCode>": "Extract<TCode, AnyCode>",
-});
-export const AnyNodeSystemErrorCodeSchema =
-  NodeSystemErrorCodeScope.resolve("AnyCode");
-export const NodeSystemErrorCodeSchema =
-  NodeSystemErrorCodeScope.resolve("Code");
+// Code schema
+export const AnyNodeSystemErrorCodeSchema = type.enumerated(
+  ...Object.values(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.CODE),
+);
 
 // Core schemas
 const NodeSystemErrorCoreScope = scope({
