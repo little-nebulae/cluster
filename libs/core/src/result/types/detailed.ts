@@ -1,9 +1,16 @@
 import type { AnyBaseErrorCore } from "@/error/kinds/base/core";
 import type { Failure, Success } from "@/result/types";
 
+export interface PerformanceDetails {
+  start: number;
+  end: number;
+  duration: number;
+}
+
 export interface ResultDetails {
   source: string;
   input?: unknown;
+  perf?: PerformanceDetails;
   children?: DetailedResult<unknown, AnyBaseErrorCore>[];
 }
 
