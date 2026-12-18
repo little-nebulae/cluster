@@ -8,11 +8,11 @@ import { scope } from "arktype";
 
 import type { NodeSystemErrorCode } from "@/kinds/system/code";
 
-import { NodeSystemErrorCodeSchema } from "@/kinds/system/code";
+import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/code";
 
 const NodeSystemErrorCoreScope = scope({
   BaseErrorCore: BaseErrorCoreSchema,
-  Code: NodeSystemErrorCodeSchema,
+  Code: AnyNodeSystemErrorCodeSchema,
   Meta: AnyBaseErrorMetaSchema,
   "NodeSystemErrorCore<TCode extends Code, TMeta extends Meta>":
     "BaseErrorCore<TCode, TMeta>",
@@ -22,7 +22,7 @@ export const NodeSystemErrorCoreSchema = NodeSystemErrorCoreScope.resolve(
 );
 
 export const AnyNodeSystemErrorCoreSchema = NodeSystemErrorCoreSchema(
-  NodeSystemErrorCodeSchema,
+  AnyNodeSystemErrorCodeSchema,
   AnyBaseErrorMetaSchema,
 );
 export type AnyNodeSystemErrorCore = typeof AnyNodeSystemErrorCoreSchema.infer;

@@ -5,11 +5,11 @@ import {
 import { scope } from "arktype";
 
 import { AnySerializedNodeErrnoExceptionSchema } from "@/kinds/system/cause";
-import { NodeSystemErrorCodeSchema } from "@/kinds/system/code";
+import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/code";
 
 const SerializedNodeSystemErrorScope = scope({
   SerializedBaseError: SerializedBaseErrorSchema,
-  Code: NodeSystemErrorCodeSchema,
+  Code: AnyNodeSystemErrorCodeSchema,
   Cause: AnySerializedNodeErrnoExceptionSchema,
   Meta: AnySerializedBaseErrorMetaSchema,
   "SerializedNodeSystemError<TCode extends Code, TCause extends Cause, TMeta extends Meta>":
