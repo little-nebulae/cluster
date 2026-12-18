@@ -1,5 +1,3 @@
-import type { ValueOf } from "type-fest";
-
 import { JsonValueSchema } from "@little-nebulae/cluster-core";
 import { scope, type } from "arktype";
 
