@@ -3,11 +3,11 @@ import {
   ValidationErrorCodeSchema,
   ValidationErrorMetaSchema,
 } from "@/error/kinds/validation/core";
-import { JsonValueSchema } from "@/json/schemas";
+import { JsonArraySchema } from "@/json/schemas";
 
 export const SerializedValidationErrorSchema = SerializedBaseErrorSchema(
   ValidationErrorCodeSchema,
-  JsonValueSchema,
+  JsonArraySchema,
   ValidationErrorMetaSchema,
 );
 export type SerializedValidationError =
