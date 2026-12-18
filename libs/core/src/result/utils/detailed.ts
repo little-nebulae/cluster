@@ -1,4 +1,9 @@
-import type { DetailedSuccess, ResultDetails } from "@/result/types/detailed";
+import type { AnyBaseErrorCore } from "@/error/kinds/base/core";
+import type {
+  DetailedFailure,
+  DetailedSuccess,
+  ResultDetails,
+} from "@/result/types/detailed";
 
 export function createDetailedSuccess<TData>({
   data,
@@ -8,4 +13,14 @@ export function createDetailedSuccess<TData>({
   details: ResultDetails;
 }): DetailedSuccess<TData> {
   return { success: true, data, details };
+}
+
+export function createDetailedFailure<TError extends AnyBaseErrorCore>({
+  error,
+  details,
+}: {
+  error: TError;
+  details: ResultDetails;
+}): DetailedFailure<TError> {
+  return { success: false, error, details };
 }
