@@ -11,7 +11,6 @@ import { objectValues } from "ts-extras";
 
 import type {
   AnyNodeSystemErrorCode,
-  AnyNodeSystemErrorShortCode,
   NodeSystemErrorEnum,
 } from "@/kinds/system/core";
 
@@ -26,22 +25,6 @@ export type AnyNodeSystemErrorErrno = ValueOf<NodeSystemErrorEnum>["ERRNO"];
 export const AnyNodeSystemErrorErrnoSchema = type.enumerated(
   ...objectValues(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.ERRNO),
 );
-
-export interface NodeSystemErrorCause<
-  TShortCode extends AnyNodeSystemErrorShortCode,
->
-  extends NodeJS.ErrnoException {
-  errno: NodeSystemErrorEnum[TShortCode]["ERRNO"];
-}
-
-export function isNodeSystemErrorCause<
-  TShortCode extends AnyNodeSystemErrorShortCode,
->(
-  shortCode: TShortCode,
-  exception: NodeJS.ErrnoException,
-): exception is NodeSystemErrorCause<TShortCode> {
-  return exception.errno === NODE_SYSTEM_ERROR_ENUM[shortCode]["ERRNO"];
-}
 
 const NodeSystemErrorCauseScope = scope({
   AnyErrno: AnyNodeSystemErrorErrnoSchema,

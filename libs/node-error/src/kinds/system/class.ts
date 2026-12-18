@@ -14,12 +14,27 @@ import type {
   NodeSystemErrorEnum,
 } from "@/kinds/system/core";
 import type {
+  AnyNodeSystemErrorCause,
   AnySerializedNodeSystemErrorCause,
-  NodeSystemErrorCause,
   SerializedNodeSystemError,
 } from "@/kinds/system/serialized";
 
 import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/core";
+
+export interface NodeSystemErrorCause<
+  TShortCode extends AnyNodeSystemErrorShortCode,
+> extends AnyNodeSystemErrorCause {
+  errno: NodeSystemErrorEnum[TShortCode]["ERRNO"];
+}
+
+export function isNodeSystemErrorCause<
+  TShortCode extends AnyNodeSystemErrorShortCode,
+>(
+  shortCode: TShortCode,
+  exception: NodeJS.ErrnoException,
+): exception is NodeSystemErrorCause<TShortCode> {
+  return exception.errno === NODE_SYSTEM_ERROR_ENUM[shortCode]["ERRNO"];
+}
 
 export class NodeSystemError<
   TShortCode extends AnyNodeSystemErrorShortCode,
