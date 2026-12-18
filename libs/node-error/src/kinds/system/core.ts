@@ -6,7 +6,7 @@ import {
 } from "@little-nebulae/cluster-core";
 import { scope } from "arktype";
 
-import type { NodeSystemErrorCode } from "@/kinds/system/code";
+import type { AnyNodeSystemErrorCode } from "@/kinds/system/code";
 
 import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/code";
 
@@ -28,7 +28,7 @@ export const AnyNodeSystemErrorCoreSchema = NodeSystemErrorCoreSchema(
 export type AnyNodeSystemErrorCore = typeof AnyNodeSystemErrorCoreSchema.infer;
 
 export interface NodeSystemErrorCore<
-  TCode extends NodeSystemErrorCode,
+  TCode extends AnyNodeSystemErrorCode,
   TMeta extends AnyBaseErrorMeta,
 > extends AnyNodeSystemErrorCore {
   code: TCode;
