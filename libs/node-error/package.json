@@ -20,6 +20,7 @@
     "@little-nebulae/cluster-core": "workspace:*",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
     "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "@types/node": "catalog:",
     "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",

@@ -6,6 +6,7 @@ packages:
   - libs/*
 catalog:
   "@arethetypeswrong/core": 0.18.5
+  "@types/node": 26.6.12
   arktype: 3.0.10
   publint: 0.3.25
   tsdown: 0.23.10
