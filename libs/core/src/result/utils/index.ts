@@ -1,5 +1,5 @@
 import type { AnyBaseErrorCore } from "@/error/kinds/base/core";
-import type { Failure, Result, Success } from "@/result/types";
+import type { AsyncResult, Failure, Result, Success } from "@/result/types";
 
 import { UnexpectedError } from "@/error/kinds/unexpected/class";
 
@@ -25,4 +25,10 @@ export function unwrapResult<TData>(
     message: error.message,
     cause: error,
   });
+}
+
+export async function unwrapAsyncResult<TData>(
+  asyncResult: AsyncResult<TData, AnyBaseErrorCore>,
+): Promise<TData> {
+  return unwrapResult(await asyncResult);
 }
