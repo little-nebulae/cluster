@@ -1,11 +1,13 @@
 import type { AnySerializedBaseErrorMeta } from "@/error/kinds/base/serialized";
-import type { UnexpectedErrorCode } from "@/error/kinds/unexpected/code";
-import type { UnexpectedErrorCore } from "@/error/kinds/unexpected/core";
+import type {
+  UnexpectedErrorCode,
+  UnexpectedErrorCore,
+} from "@/error/kinds/unexpected/core";
 import type { SerializedUnexpectedError } from "@/error/kinds/unexpected/serialized";
 import type { SerializeUnknownErrorOptions } from "@/error/utils/serialize-error";
 
 import { BaseError } from "@/error/kinds/base/class";
-import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/code";
+import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/core";
 import {
   DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM,
   serializeUnknownError,

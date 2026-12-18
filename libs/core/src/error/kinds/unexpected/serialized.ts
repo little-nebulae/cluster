@@ -2,7 +2,7 @@ import {
   AnySerializedBaseErrorMetaSchema,
   SerializedBaseErrorSchema,
 } from "@/error/kinds/base/serialized";
-import { UnexpectedErrorCodeSchema } from "@/error/kinds/unexpected/code";
+import { UnexpectedErrorCodeSchema } from "@/error/kinds/unexpected/core";
 import { JsonValueSchema } from "@/json/schemas";
 
 export const SerializedUnexpectedErrorSchema = SerializedBaseErrorSchema(
