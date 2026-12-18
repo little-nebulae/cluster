@@ -12,7 +12,7 @@ const NodeSystemErrorCoreScope = scope({
   BaseErrorCore: BaseErrorCoreSchema,
   Code: NodeSystemErrorCodeSchema,
   Meta: AnyBaseErrorMetaSchema,
-  "NodeSystemErrorCore<tMeta extends Meta>": "BaseErrorCore<Code, tMeta>",
+  "NodeSystemErrorCore<TMeta extends Meta>": "BaseErrorCore<Code, TMeta>",
 });
 export const NodeSystemErrorCoreSchema = NodeSystemErrorCoreScope.resolve(
   "NodeSystemErrorCore",
