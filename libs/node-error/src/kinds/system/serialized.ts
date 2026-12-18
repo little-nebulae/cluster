@@ -1,5 +1,4 @@
 import type { AnySerializedBaseErrorMeta } from "@little-nebulae/cluster-core";
-import type { ValueOf } from "type-fest";
 
 import {
   AnySerializedBaseErrorMetaSchema,
@@ -9,10 +8,7 @@ import {
 import { scope, type } from "arktype";
 import { objectValues } from "ts-extras";
 
-import type {
-  AnyNodeSystemErrorCode,
-  NodeSystemErrorEnum,
-} from "@/kinds/system/core";
+import type { AnyNodeSystemErrorCode } from "@/kinds/system/core";
 
 import {
   AnyNodeSystemErrorCodeSchema,
@@ -20,42 +16,19 @@ import {
 } from "@/kinds/system/core";
 import { NodeErrnoExceptionSchema } from "@/utils/errno-exception";
 
-// Errno
-export type AnyNodeSystemErrorErrno = ValueOf<NodeSystemErrorEnum>["ERRNO"];
-export const AnyNodeSystemErrorErrnoSchema = type.enumerated(
-  ...objectValues(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.ERRNO),
-);
-
-const NodeSystemErrorCauseScope = scope({
-  AnyErrno: AnyNodeSystemErrorErrnoSchema,
-  "NodeSystemErrorCause<TErrno extends AnyErrno>": {
-    "...": NodeErrnoExceptionSchema,
-    errno: "TErrno",
-  },
-  AnyNodeSystemErrorCause: "NodeSystemErrorCause<AnyErrno>",
-  "SerializedNodeSystemErrorCause<TErrno extends AnyErrno>": {
-    "...": "NodeSystemErrorCause<TErrno>",
-    cause: JsonValueSchema,
-  },
-  AnySerializedNodeSystemErrorCause: "SerializedNodeSystemErrorCause<AnyErrno>",
+export const AnyNodeSystemErrorCauseSchema = type({
+  "...": NodeErrnoExceptionSchema,
+  errno: type.enumerated(
+    ...objectValues(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.ERRNO),
+  ),
 });
-
-export const NodeSystemErrorCauseSchema = NodeSystemErrorCauseScope.resolve(
-  "NodeSystemErrorCause",
-);
-
-export const AnyNodeSystemErrorCauseSchema = NodeSystemErrorCauseScope.resolve(
-  "AnyNodeSystemErrorCause",
-);
 export type AnyNodeSystemErrorCause =
   typeof AnyNodeSystemErrorCauseSchema.infer;
 
-export const SerializedNodeSystemErrorCause = NodeSystemErrorCauseScope.resolve(
-  "SerializedNodeSystemErrorCause",
-);
-
-export const AnySerializedNodeSystemErrorCauseSchema =
-  NodeSystemErrorCauseScope.resolve("AnySerializedNodeSystemErrorCause");
+export const AnySerializedNodeSystemErrorCauseSchema = type({
+  "...": AnyNodeSystemErrorCauseSchema,
+  cause: JsonValueSchema,
+});
 export type AnySerializedNodeSystemErrorCause =
   typeof AnySerializedNodeSystemErrorCauseSchema.infer;
 
