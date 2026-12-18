@@ -17,7 +17,8 @@
   },
   "scripts": {
     "build": "tsdown",
-    "type:check": "tsc --noEmit"
+    "type:check": "tsc --noEmit",
+    "try": "oxnode ./src/try.ts"
   },
   "dependencies": {
     "serialize-error": "13.1.0"
@@ -26,6 +27,7 @@
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
     "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "@oxc-node/cli": "catalog:",
     "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
