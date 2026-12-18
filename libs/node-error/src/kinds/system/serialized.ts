@@ -9,10 +9,10 @@ import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/code";
 
 const SerializedNodeSystemErrorScope = scope({
   SerializedBaseError: SerializedBaseErrorSchema,
-  Code: AnyNodeSystemErrorCodeSchema,
-  Cause: AnySerializedNodeErrnoExceptionSchema,
-  Meta: AnySerializedBaseErrorMetaSchema,
-  "SerializedNodeSystemError<TCode extends Code, TCause extends Cause, TMeta extends Meta>":
+  AnyCode: AnyNodeSystemErrorCodeSchema,
+  AnySerializedCause: AnySerializedNodeErrnoExceptionSchema,
+  AnySerializedMeta: AnySerializedBaseErrorMetaSchema,
+  "SerializedNodeSystemError<TCode extends AnyCode, TCause extends AnySerializedCause, TMeta extends AnySerializedMeta>":
     "SerializedBaseError<TCode, TCause, TMeta>",
 });
 export const SerializedNodeSystemErrorSchema =
