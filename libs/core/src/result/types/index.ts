@@ -14,7 +14,6 @@ export type Result<TData, TError extends AnyBaseErrorCore> =
   | Success<TData>
   | Failure<TError>;
 
-export type AsyncResult<TData, TError extends AnyBaseErrorCore> = Result<
-  TData,
-  TError
+export type AsyncResult<TData, TError extends AnyBaseErrorCore> = Promise<
+  Result<TData, TError>
 >;
