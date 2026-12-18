@@ -10,14 +10,16 @@ import {
 } from "@little-nebulae/cluster-core";
 
 import type {
+  AnyNodeSystemErrorShortCode,
+  NodeSystemErrorEnum,
+} from "@/kinds/system/core";
+import type {
   AnySerializedNodeErrnoException,
   NodeSystemErrorCause,
-} from "@/kinds/system/cause";
-import type { AnyNodeSystemErrorShortCode } from "@/kinds/system/code";
-import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
-import type { SerializedNodeSystemError } from "@/kinds/system/serialized";
+  SerializedNodeSystemError,
+} from "@/kinds/system/serialized";
 
-import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/constants";
+import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/core";
 
 export class NodeSystemError<
   TShortCode extends AnyNodeSystemErrorShortCode,
