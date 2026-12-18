@@ -8,13 +8,15 @@ import { scope } from "arktype";
 
 import { NodeSystemErrorCodeSchema } from "@/kinds/system/code";
 
-const $ = scope({
+const NodeSystemErrorCoreScope = scope({
   BaseErrorCore: BaseErrorCoreSchema,
   Code: NodeSystemErrorCodeSchema,
   Meta: AnyBaseErrorMetaSchema,
   "NodeSystemErrorCore<tMeta extends Meta>": "BaseErrorCore<Code, tMeta>",
 });
-export const NodeSystemErrorCoreSchema = $.resolve("NodeSystemErrorCore");
+export const NodeSystemErrorCoreSchema = NodeSystemErrorCoreScope.resolve(
+  "NodeSystemErrorCore",
+);
 
 export const AnyNodeSystemErrorCoreSchema = NodeSystemErrorCoreSchema(
   AnyBaseErrorMetaSchema,
