@@ -14,3 +14,7 @@ export * from "@/error/kinds/base/class";
 export * from "@/error/kinds/unexpected/core";
 export * from "@/error/kinds/unexpected/serialized";
 export * from "@/error/kinds/unexpected/class";
+
+export * from "@/error/kinds/validation/core";
+export * from "@/error/kinds/validation/serialized";
+export * from "@/error/kinds/validation/class";
