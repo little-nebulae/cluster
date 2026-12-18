@@ -14,7 +14,7 @@ import type {
   NodeSystemErrorEnum,
 } from "@/kinds/system/core";
 import type {
-  AnySerializedNodeErrnoException,
+  AnySerializedNodeSystemErrorCause,
   NodeSystemErrorCause,
   SerializedNodeSystemError,
 } from "@/kinds/system/serialized";
@@ -52,7 +52,7 @@ export class NodeSystemError<
     useToJSON = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.USE_TO_JSON,
   }: SerializeUnknownErrorOptions = {}): SerializedNodeSystemError<
     NodeSystemErrorEnum[TShortCode]["CODE"],
-    AnySerializedNodeErrnoException,
+    AnySerializedNodeSystemErrorCause,
     AnySerializedBaseErrorMeta
   > {
     return {

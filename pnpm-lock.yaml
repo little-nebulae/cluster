@@ -198,6 +198,9 @@ catalogs:
     publint:
       specifier: 0.3.25
       version: 0.3.25
+    ts-extras:
+      specifier: 3.0.1
+      version: 3.0.1
     tsdown:
       specifier: 0.23.10
       version: 0.23.10
@@ -308,6 +311,9 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
+      ts-extras:
+        specifier: 'catalog:'
+        version: 3.0.1
       tsdown:
         specifier: 'catalog:'
         version: 0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.1-rc)(unrun@0.3.1)
@@ -1198,6 +1204,10 @@ packages:
   tinyps@0.5.2:
     resolution: {integrity: sha512-sYhvdbpuo2rGE7u/jPUMiZz4H2LCaOodUtRD9ot4DLNFQbr884g9zozoJnxLI+1r4hXqWkmdHUl8Yig2Rllxxw==}
 
+  ts-extras@3.0.1:
+    resolution: {integrity: sha512-TtrR7oFeR9d722psEdiBKdbBI8xjSUmyhRrdZY6fKph1QpgFVnTIEy9QuMcv/hpkdEr2Du9EmXXg38vsof/J7Q==}
+    engines: {node: '>=22'}
+
   tsdown@0.23.10:
     resolution: {integrity: sha512-xNdB3cr1deeYZl6if1b4GUcRN+3wO6bJSUj04Fd0Qtm6jWjQX29oybtPGSgDSqjt8qCOW6/qSwweK0qovOJnCw==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
@@ -1876,6 +1886,10 @@ snapshots:
   tinypool@2.2.0: {}
 
   tinyps@0.5.2: {}
+
+  ts-extras@3.0.1:
+    dependencies:
+      type-fest: 6.0.3
 
   tsdown@0.23.10(@arethetypeswrong/core@0.18.5)(publint@0.3.25)(typescript@7.1.1-rc)(unrun@0.3.1):
     dependencies:

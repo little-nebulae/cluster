@@ -27,6 +27,7 @@
     "@types/node": "catalog:",
     "arktype": "catalog:",
     "publint": "catalog:",
+    "ts-extras": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:"
@@ -34,6 +35,7 @@
   "peerDependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
     "arktype": "^3.0.0",
+    "ts-extras": "^3.0.0",
     "type-fest": "^6.0.0"
   }
 }
