@@ -6,12 +6,12 @@ export const AnyBaseErrorMetaSchema = type("Record<string, unknown> | null");
 export type AnyBaseErrorMeta = typeof AnyBaseErrorMetaSchema.infer;
 
 export const BaseErrorCoreSchema = type.generic(
-  ["tCode", AnyBaseErrorCodeSchema],
-  ["tMeta", AnyBaseErrorMetaSchema],
+  ["TCode", AnyBaseErrorCodeSchema],
+  ["TMeta", AnyBaseErrorMetaSchema],
 )({
-  code: "tCode",
+  code: "TCode",
   message: "string",
-  meta: "tMeta",
+  meta: "TMeta",
 });
 
 export const AnyBaseErrorCoreSchema = BaseErrorCoreSchema(

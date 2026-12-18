@@ -11,14 +11,14 @@ export type AnySerializedBaseErrorMeta =
   typeof AnySerializedBaseErrorMetaSchema.infer;
 
 export const SerializedBaseErrorSchema = JsonScope.generic(
-  ["tCode", AnyBaseErrorCodeSchema],
-  ["tCause", "JsonValue"],
-  ["tMeta", AnySerializedBaseErrorMetaSchema],
+  ["TCode", AnyBaseErrorCodeSchema],
+  ["TSerializedCause", "JsonValue"],
+  ["TSerializedMeta", AnySerializedBaseErrorMetaSchema],
 )({
   "...": type.instanceOf(Error),
-  code: "tCode",
-  cause: "tCause",
-  meta: "tMeta",
+  code: "TCode",
+  cause: "TSerializedCause",
+  meta: "TSerializedMeta",
 });
 
 export const AnySerializedBaseErrorSchema = SerializedBaseErrorSchema(
