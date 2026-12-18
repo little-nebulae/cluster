@@ -7,6 +7,7 @@ import {
 } from "@little-nebulae/cluster-core";
 import { scope, type } from "arktype";
 
+// Constants
 export const NODE_SYSTEM_ERROR_ENUM = {
   PERMISSION_DENIED: {
     CODE: "NODE_PERMISSION_DENIED_SYSTEM_ERROR",
@@ -50,17 +51,20 @@ export const NODE_SYSTEM_ERROR_ENUM = {
 >;
 export type NodeSystemErrorEnum = typeof NODE_SYSTEM_ERROR_ENUM;
 
+// Short code types
 export type AnyNodeSystemErrorShortCode = keyof NodeSystemErrorEnum;
 export type NodeSystemErrorShortCode<
   TShortCode extends AnyNodeSystemErrorShortCode,
 > = Extract<TShortCode, AnyNodeSystemErrorShortCode>;
 
+// Code types
 export type AnyNodeSystemErrorCode = ValueOf<NodeSystemErrorEnum>["CODE"];
 export type NodeSystemErrorCode<TCode extends AnyNodeSystemErrorCode> = Extract<
   TCode,
   AnyNodeSystemErrorCode
 >;
 
+// Code schemas
 const NodeSystemErrorCodeScope = scope({
   AnyCode: type.enumerated(
     ...Object.values(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.CODE),
@@ -72,6 +76,7 @@ export const AnyNodeSystemErrorCodeSchema =
 export const NodeSystemErrorCodeSchema =
   NodeSystemErrorCodeScope.resolve("Code");
 
+// Core schemas
 const NodeSystemErrorCoreScope = scope({
   BaseErrorCore: BaseErrorCoreSchema,
   AnyCode: AnyNodeSystemErrorCodeSchema,
@@ -89,6 +94,7 @@ export const AnyNodeSystemErrorCoreSchema = NodeSystemErrorCoreSchema(
 );
 export type AnyNodeSystemErrorCore = typeof AnyNodeSystemErrorCoreSchema.infer;
 
+// Core type
 export interface NodeSystemErrorCore<
   TCode extends AnyNodeSystemErrorCode,
   TMeta extends AnyBaseErrorMeta,
