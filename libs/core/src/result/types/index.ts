@@ -1,0 +1,15 @@
+import type { AnyBaseErrorCore } from "@/error/kinds/base/core";
+
+export interface Success<TData> {
+  success: true;
+  data: TData;
+}
+
+export interface Failure<TError extends AnyBaseErrorCore> {
+  success: false;
+  error: TError;
+}
+
+export type Result<TData, TError extends AnyBaseErrorCore> =
+  | Success<TData>
+  | Failure<TError>;
