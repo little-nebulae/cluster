@@ -18,3 +18,10 @@ export * from "@/error/kinds/unexpected/class";
 export * from "@/error/kinds/validation/core";
 export * from "@/error/kinds/validation/serialized";
 export * from "@/error/kinds/validation/class";
+
+// Result
+export type * from "@/result/types";
+export type * from "@/result/types/detailed";
+
+export * from "@/result/utils";
+export * from "@/result/utils/detailed";
