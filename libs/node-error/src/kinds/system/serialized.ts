@@ -1,4 +1,5 @@
 import type { AnySerializedBaseErrorMeta } from "@little-nebulae/cluster-core";
+import type { Simplify } from "type-fest";
 
 import {
   AnySerializedBaseErrorMetaSchema,
@@ -8,7 +9,8 @@ import {
 import { scope, type } from "arktype";
 import { objectValues } from "ts-extras";
 
-import type { AnyNodeSystemErrorCode } from "@/kinds/system/core";
+import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
+import type { AnyNodeSystemErrorShortCode } from "@/kinds/system/core";
 
 import { NODE_SYSTEM_ERROR_ENUM } from "@/kinds/system/constants";
 import { AnyNodeSystemErrorCodeSchema } from "@/kinds/system/core";
@@ -48,12 +50,17 @@ export const AnySerializedNodeSystemErrorSchema =
 export type AnySerializedNodeSystemError =
   typeof AnySerializedNodeSystemErrorSchema.infer;
 
+export interface SerializedNodeSystemErrorCause<
+  TShortCode extends AnyNodeSystemErrorShortCode,
+> extends AnySerializedNodeSystemErrorCause {
+  errno: NodeSystemErrorEnum[TShortCode]["ERRNO"];
+}
+
 export interface SerializedNodeSystemError<
-  TCode extends AnyNodeSystemErrorCode,
-  TSerializedCause extends AnySerializedNodeSystemErrorCause,
+  TShortCode extends AnyNodeSystemErrorShortCode,
   TSerializedMeta extends AnySerializedBaseErrorMeta,
 > extends AnySerializedNodeSystemError {
-  code: TCode;
-  cause: TSerializedCause;
+  code: NodeSystemErrorEnum[TShortCode]["CODE"];
+  cause: Simplify<SerializedNodeSystemErrorCause<TShortCode>>;
   meta: TSerializedMeta;
 }

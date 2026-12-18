@@ -13,7 +13,6 @@ import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
 import type { AnyNodeSystemErrorShortCode } from "@/kinds/system/core";
 import type {
   AnyNodeSystemErrorCause,
-  AnySerializedNodeSystemErrorCause,
   SerializedNodeSystemError,
 } from "@/kinds/system/serialized";
 
@@ -64,8 +63,7 @@ export class NodeSystemError<
     maxDepth = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.MAX_DEPTH,
     useToJSON = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.USE_TO_JSON,
   }: SerializeUnknownErrorOptions = {}): SerializedNodeSystemError<
-    NodeSystemErrorEnum[TShortCode]["CODE"],
-    AnySerializedNodeSystemErrorCause,
+    TShortCode,
     AnySerializedBaseErrorMeta
   > {
     return {
