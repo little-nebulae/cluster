@@ -13,3 +13,8 @@ export interface Failure<TError extends AnyBaseErrorCore> {
 export type Result<TData, TError extends AnyBaseErrorCore> =
   | Success<TData>
   | Failure<TError>;
+
+export type AsyncResult<TData, TError extends AnyBaseErrorCore> = Result<
+  TData,
+  TError
+>;
