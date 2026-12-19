@@ -14,9 +14,13 @@ export interface ChildProcessOutput {
 export async function nodeSpawnChildProcess({
   command,
   args,
+  cwd,
+  env,
 }: {
   command: string;
   args: string[];
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
 }) {
   return new Promise(
     (
@@ -29,6 +33,8 @@ export async function nodeSpawnChildProcess({
       reject,
     ) => {
       const childProcess = spawn(command, args, {
+        cwd,
+        env,
         stdio: ["ignore", "pipe", "pipe"],
       });
 
