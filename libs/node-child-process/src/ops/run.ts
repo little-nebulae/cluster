@@ -7,8 +7,13 @@ import {
   composeErrorMessage,
   createDetailedFailure,
   createDetailedSuccess,
+  isError,
   UnexpectedError,
 } from "@little-nebulae/cluster-core";
+import {
+  isNodeErrnoException,
+  NodeSystemError,
+} from "@little-nebulae/cluster-node-error";
 
 import type { ChildProcessOutput, SpawnChildProcessOptions } from "@/ops/spawn";
 
@@ -21,7 +26,7 @@ export async function nodeRunCommand({
   env = process.env,
 }: SpawnChildProcessOptions): AsyncDetailedResult<
   ChildProcessOutput,
-  UnexpectedError
+  NodeSystemError<"NO_ENTRY", null> | UnexpectedError
 > {
   const details = {
     source: "@little-nebulae/cluster-node-child-process/src/ops/run.ts",
@@ -33,6 +38,23 @@ export async function nodeRunCommand({
     return createDetailedSuccess({ details, data: output });
   } catch (error) {
     const operation = `run command ${[command, ...args].join(" ")} in ${cwd}`;
+    if (isError(error) && isNodeErrnoException(error)) {
+      if (NodeSystemError.isCause("NO_ENTRY", error)) {
+        return createDetailedFailure({
+          details,
+          error: new NodeSystemError({
+            message: composeErrorMessage({
+              operation,
+              // spawn reports ENOENT for both cases below.
+              reason: `the executable ${command} was not found, or the working directory ${cwd} does not exist`,
+            }),
+            shortCode: "NO_ENTRY",
+            cause: error,
+            meta: null,
+          }),
+        });
+      }
+    }
     return createDetailedFailure({
       details,
       error: new UnexpectedError({
