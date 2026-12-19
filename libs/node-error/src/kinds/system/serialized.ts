@@ -7,7 +7,6 @@ import {
   SerializedBaseErrorSchema,
 } from "@little-nebulae/cluster-core";
 import { type } from "arktype";
-import { objectValues } from "ts-extras";
 
 import type { NodeSystemErrorEnum } from "@/kinds/system/constants";
 import type { AnyNodeSystemErrorShortCode } from "@/kinds/system/core";
@@ -19,7 +18,7 @@ import { NodeErrnoExceptionSchema } from "@/utils/errno-exception";
 export const AnySerializedNodeSystemErrorCauseSchema = type({
   "...": NodeErrnoExceptionSchema,
   errno: type.enumerated(
-    ...objectValues(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.ERRNO),
+    ...Object.values(NODE_SYSTEM_ERROR_ENUM).map((ERROR) => ERROR.ERRNO),
   ),
   cause: JsonValueSchema,
 });
