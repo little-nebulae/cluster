@@ -1,3 +1,4 @@
+import { BaseErrorCoreSchema } from "@little-nebulae/cluster-core";
 import { type } from "arktype";
 
 export const NODE_ABORT_ERROR_CODE = "NODE_ABORT_ERROR";
@@ -9,3 +10,9 @@ export const NodeAbortErrorMetaSchema = type({
   reason: "unknown",
 });
 export type NodeAbortErrorMeta = typeof NodeAbortErrorMetaSchema.infer;
+
+export const NodeAbortErrorCoreSchema = BaseErrorCoreSchema(
+  NodeAbortErrorCodeSchema,
+  NodeAbortErrorMetaSchema,
+);
+export type NodeAbortErrorCore = typeof NodeAbortErrorCoreSchema.infer;
