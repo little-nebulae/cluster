@@ -2,6 +2,13 @@ import { spawn } from "node:child_process";
 
 import { NODE_CHILD_PROCESS_DEFAULT_CHARACTER_ENCODING } from "@/constants";
 
+export interface SpawnChildProcessOptions {
+  command: string;
+  args: string[];
+  cwd?: string;
+  env?: NodeJS.ProcessEnv;
+}
+
 export interface ChildProcessOutput {
   /** `null` when the process was terminated by a signal. */
   exitCode: number | null;
@@ -16,12 +23,7 @@ export async function nodeSpawnChildProcess({
   args,
   cwd,
   env,
-}: {
-  command: string;
-  args: string[];
-  cwd?: string;
-  env?: NodeJS.ProcessEnv;
-}) {
+}: SpawnChildProcessOptions) {
   return new Promise(
     (
       resolve: ({
