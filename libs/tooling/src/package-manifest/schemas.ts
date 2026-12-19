@@ -7,6 +7,12 @@ export const PackageManifestDependenciesSchema = type.Record(
   SemVerStringSchema,
 );
 
+export const PackageManifestDevEngineSchema = type({
+  name: "string",
+  "version?": SemVerStringSchema,
+  "onFail?": type.enumerated("warn", "error", "ignore"),
+});
+
 export const PackageManifestSchema = type({
   "name?": "string",
   "version?": SemVerStringSchema,
@@ -15,4 +21,12 @@ export const PackageManifestSchema = type({
   "dependencies?": PackageManifestDependenciesSchema,
   "devDependencies?": PackageManifestDependenciesSchema,
   "peerDependencies?": PackageManifestDependenciesSchema,
+  "devEngines?": {
+    "packageManager?": PackageManifestDevEngineSchema.or(
+      PackageManifestDevEngineSchema.array(),
+    ),
+    "runtime?": PackageManifestDevEngineSchema.or(
+      PackageManifestDevEngineSchema.array(),
+    ),
+  },
 });
