@@ -1,4 +1,7 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/cluster-core";
 
 import {
   composeErrorMessage,
@@ -16,7 +19,12 @@ import { basename } from "node:path";
 
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/constants";
 
-export async function resolveRealPath(path: string) {
+export async function resolveRealPath(
+  path: string,
+): AsyncDetailedResult<
+  string,
+  NodeSystemError<"NO_ENTRY", null> | UnexpectedError
+> {
   const details = {
     source: "@little-nebulae/cluster-node-fs/src/entry/resolve-real-path.ts",
     input: path,
