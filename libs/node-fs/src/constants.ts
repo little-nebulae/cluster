@@ -1,0 +1,1 @@
+export const NODE_FS_DEFAULT_CHARACTER_ENCODING = "utf-8";
