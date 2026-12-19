@@ -1,4 +1,7 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/cluster-core";
 
 import {
   composeErrorMessage,
@@ -7,7 +10,7 @@ import {
   UnexpectedError,
 } from "@little-nebulae/cluster-core";
 
-import type { SpawnChildProcessOptions } from "@/ops/spawn";
+import type { ChildProcessOutput, SpawnChildProcessOptions } from "@/ops/spawn";
 
 import { nodeSpawnChildProcess } from "@/ops/spawn";
 
@@ -16,7 +19,10 @@ export async function nodeRunCommand({
   args,
   cwd = process.cwd(),
   env = process.env,
-}: SpawnChildProcessOptions) {
+}: SpawnChildProcessOptions): AsyncDetailedResult<
+  ChildProcessOutput,
+  UnexpectedError
+> {
   const details = {
     source: "@little-nebulae/cluster-node-child-process/src/ops/run.ts",
     input: { command, args, cwd },
