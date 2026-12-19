@@ -1,4 +1,4 @@
-import type { JsonString, JsonValue } from "@/json/types";
+import type { JsonText, JsonValue } from "@/json/types";
 
 export function jsonStringify<T extends JsonValue>({
   value,
@@ -8,5 +8,5 @@ export function jsonStringify<T extends JsonValue>({
   space?: string | number;
 }) {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  return JSON.stringify(value, null, space) as JsonString<T>;
+  return JSON.stringify(value, null, space) as JsonText<T>;
 }

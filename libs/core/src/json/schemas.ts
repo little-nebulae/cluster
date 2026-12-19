@@ -6,7 +6,7 @@ import type {
   JsonArray,
   JsonObject,
   JsonPrimitive,
-  JsonString,
+  JsonText,
   JsonValue,
 } from "@/json/types";
 
@@ -27,4 +27,4 @@ export const JsonObjectSchema = JsonScope.resolve("JsonObject");
 export const JsonArraySchema = JsonScope.resolve("JsonArray");
 export const JsonValueSchema = JsonScope.resolve("JsonValue");
 
-export const JsonStringSchema = type("string.json").as<JsonString>();
+export const JsonTextSchema = type("string.json").as<JsonText>();

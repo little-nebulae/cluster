@@ -8,9 +8,9 @@ export type JsonArray = JsonValue[];
 
 export type JsonValue = JsonPrimitive | JsonObject | JsonArray;
 
-export type JsonStringTagName = "JsonString";
-export type JsonString<T extends JsonValue = JsonValue> = Tagged<
+export type JsonTextTagName = "JsonText";
+export type JsonText<T extends JsonValue = JsonValue> = Tagged<
   string,
-  JsonStringTagName,
+  JsonTextTagName,
   T
 >;
