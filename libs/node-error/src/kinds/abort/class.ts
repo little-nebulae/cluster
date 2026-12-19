@@ -17,6 +17,7 @@ import type {
 } from "@/kinds/abort/serialized";
 
 import { NODE_ABORT_ERROR_CODE } from "@/kinds/abort/core";
+import { NODE_ABORT_ERROR_CAUSE_CODE } from "@/kinds/abort/serialized";
 
 export interface NodeAbortErrorCause extends Except<
   SerializedNodeAbortErrorCause,
@@ -46,7 +47,7 @@ export class NodeAbortError
     if (error instanceof DOMException) {
       return false;
     }
-    return "code" in error && error.code === "ABORT_ERR";
+    return "code" in error && error.code === NODE_ABORT_ERROR_CAUSE_CODE;
   }
 
   serialize({

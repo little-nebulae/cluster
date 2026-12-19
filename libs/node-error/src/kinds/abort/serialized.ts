@@ -6,11 +6,13 @@ import { type } from "arktype";
 
 import { NodeAbortErrorCodeSchema } from "@/kinds/abort/core";
 
+export const NODE_ABORT_ERROR_CAUSE_CODE = "ABORT_ERR";
+
 export const SerializedNodeAbortErrorCauseSchema = type({
   "...": type.instanceOf(Error),
   name: type.unit("AbortError"),
   cause: JsonValueSchema,
-  code: type.unit("ABORT_ERR"),
+  code: type.unit(NODE_ABORT_ERROR_CAUSE_CODE),
 });
 export type SerializedNodeAbortErrorCause =
   typeof SerializedNodeAbortErrorCauseSchema.infer;
