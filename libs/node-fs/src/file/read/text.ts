@@ -4,9 +4,15 @@ import {
   composeErrorMessage,
   createDetailedFailure,
   createDetailedSuccess,
+  isError,
   UnexpectedError,
 } from "@little-nebulae/cluster-core";
+import {
+  isNodeErrnoException,
+  NodeSystemError,
+} from "@little-nebulae/cluster-node-error";
 import { readFile } from "node:fs/promises";
+import { basename } from "node:path";
 
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/constants";
 
@@ -22,12 +28,27 @@ export async function nodeReadFileText(path: string) {
     });
     return createDetailedSuccess({ data: text, details });
   } catch (error) {
+    const operation = `read file's text at ${path}`;
+    if (isError(error) && isNodeErrnoException(error)) {
+      if (NodeSystemError.isCause("NO_ENTRY", error)) {
+        return createDetailedFailure({
+          details,
+          error: new NodeSystemError({
+            message: composeErrorMessage({
+              operation,
+              reason: `the file ${basename(path)} or a directory component in ${path} does not exist or is a dangling symbolic link`,
+            }),
+            shortCode: "NO_ENTRY",
+            cause: error,
+            meta: null,
+          }),
+        });
+      }
+    }
     return createDetailedFailure({
       details,
       error: new UnexpectedError({
-        message: composeErrorMessage({
-          operation: `read file's text at ${path}`,
-        }),
+        message: composeErrorMessage({ operation }),
         cause: error,
       }),
     });
