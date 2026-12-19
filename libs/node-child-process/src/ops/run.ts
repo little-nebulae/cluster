@@ -13,7 +13,7 @@ export async function nodeRunCommand({
   env = process.env,
 }: SpawnChildProcessOptions) {
   const details = {
-    source: "libs/node-child-process/src/ops/run-command.ts",
+    source: "libs/node-child-process/src/ops/run.ts",
     input: { command, args, cwd },
   } satisfies ResultDetails;
 
