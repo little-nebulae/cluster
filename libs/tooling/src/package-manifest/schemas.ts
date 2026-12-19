@@ -4,7 +4,11 @@ import { SemVerStringSchema } from "@/semver/schemas";
 
 export const PackageManifestDependenciesSchema = type.Record(
   "string",
-  SemVerStringSchema,
+  SemVerStringSchema.or(
+    type("string").narrow(
+      (value) => value.startsWith("workspace:") || value.startsWith("catalog:"),
+    ),
+  ),
 );
 
 export const PackageManifestDevEngineSchema = type({
