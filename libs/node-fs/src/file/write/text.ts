@@ -1,4 +1,7 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/cluster-core";
 
 import {
   composeErrorMessage,
@@ -16,7 +19,7 @@ export async function nodeWriteFileText({
 }: {
   path: string;
   text: string;
-}) {
+}): AsyncDetailedResult<void, UnexpectedError> {
   const details = {
     source: "@little-nebulae/cluster-node-fs/src/file/read/text.ts",
     input: { path, text },
