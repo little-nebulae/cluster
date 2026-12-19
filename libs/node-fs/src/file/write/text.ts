@@ -21,7 +21,7 @@ export async function nodeWriteFileText({
   text: string;
 }): AsyncDetailedResult<void, UnexpectedError> {
   const details = {
-    source: "@little-nebulae/cluster-node-fs/src/file/read/text.ts",
+    source: "@little-nebulae/cluster-node-fs/src/file/write/text.ts",
     input: { path, text },
   } satisfies ResultDetails;
 
