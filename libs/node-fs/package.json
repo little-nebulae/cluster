@@ -1,0 +1,38 @@
+{
+  "name": "@little-nebulae/cluster-node-fs",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
+    "@little-nebulae/cluster-core": "workspace:*",
+    "@little-nebulae/cluster-node-error": "workspace:*",
+    "@little-nebulae/cluster-tsdown-config": "workspace:*",
+    "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "arktype": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@little-nebulae/cluster-core": "workspace:*",
+    "@little-nebulae/cluster-node-error": "workspace:*",
+    "@types/node": "^26.0.0",
+    "arktype": "^3.0.0",
+    "type-fest": "^6.0.0"
+  }
+}
