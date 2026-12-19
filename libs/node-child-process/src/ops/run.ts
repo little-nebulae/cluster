@@ -1,6 +1,11 @@
 import type { ResultDetails } from "@little-nebulae/cluster-core";
 
-import { createDetailedSuccess } from "@little-nebulae/cluster-core";
+import {
+  composeErrorMessage,
+  createDetailedFailure,
+  createDetailedSuccess,
+  UnexpectedError,
+} from "@little-nebulae/cluster-core";
 
 import type { SpawnChildProcessOptions } from "@/ops/spawn";
 
@@ -17,6 +22,17 @@ export async function nodeRunCommand({
     input: { command, args, cwd },
   } satisfies ResultDetails;
 
-  const output = await nodeSpawnChildProcess({ command, args, cwd, env });
-  return createDetailedSuccess({ details, data: output });
+  try {
+    const output = await nodeSpawnChildProcess({ command, args, cwd, env });
+    return createDetailedSuccess({ details, data: output });
+  } catch (error) {
+    const operation = `run command ${[command, ...args].join(" ")} in ${cwd}`;
+    return createDetailedFailure({
+      details,
+      error: new UnexpectedError({
+        message: composeErrorMessage({ operation }),
+        cause: error,
+      }),
+    });
+  }
 }
