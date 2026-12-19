@@ -1,4 +1,4 @@
 import type { Tagged } from "type-fest";
 
-export type SemVerTagName = "SemVer";
-export type SemVer = Tagged<string, SemVerTagName>;
+export type SemVerStringTagName = "SemVerString";
+export type SemVerString = Tagged<string, SemVerStringTagName>;
