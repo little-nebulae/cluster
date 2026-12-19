@@ -30,3 +30,4 @@ export const PackageManifestSchema = type({
     ),
   },
 });
+export type PackageManifest = typeof PackageManifestSchema.infer;
