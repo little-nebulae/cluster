@@ -1,11 +1,12 @@
 import type { Scope } from "arktype";
 
-import { scope } from "arktype";
+import { scope, type } from "arktype";
 
 import type {
   JsonArray,
   JsonObject,
   JsonPrimitive,
+  JsonString,
   JsonValue,
 } from "@/json/types";
 
@@ -25,3 +26,5 @@ export const JsonPrimitiveSchema = JsonScope.resolve("JsonPrimitive");
 export const JsonObjectSchema = JsonScope.resolve("JsonObject");
 export const JsonArraySchema = JsonScope.resolve("JsonArray");
 export const JsonValueSchema = JsonScope.resolve("JsonValue");
+
+export const JsonStringSchema = type("string.json").as<JsonString>();
