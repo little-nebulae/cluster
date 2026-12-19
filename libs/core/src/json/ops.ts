@@ -1,4 +1,6 @@
-import type { JsonText, JsonValue } from "@/json/types";
+import type { GetTagMetadata } from "type-fest";
+
+import type { JsonText, JsonTextTagName, JsonValue } from "@/json/types";
 
 export function jsonStringify<T extends JsonValue>({
   value,
@@ -9,4 +11,9 @@ export function jsonStringify<T extends JsonValue>({
 }) {
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   return JSON.stringify(value, null, space) as JsonText<T>;
+}
+
+export function jsonParse<T extends JsonText>(text: T) {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  return JSON.parse(text) as GetTagMetadata<T, JsonTextTagName>;
 }
