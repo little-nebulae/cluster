@@ -1,6 +1,11 @@
 import type { ResultDetails } from "@little-nebulae/cluster-core";
 
-import { createDetailedSuccess } from "@little-nebulae/cluster-core";
+import {
+  composeErrorMessage,
+  createDetailedFailure,
+  createDetailedSuccess,
+  UnexpectedError,
+} from "@little-nebulae/cluster-core";
 import { writeFile } from "node:fs/promises";
 
 import { NODE_FS_DEFAULT_CHARACTER_ENCODING } from "@/constants";
@@ -17,8 +22,19 @@ export async function nodeWriteFileText({
     input: { path, text },
   } satisfies ResultDetails;
 
-  const data = await writeFile(path, text, {
-    encoding: NODE_FS_DEFAULT_CHARACTER_ENCODING,
-  });
-  return createDetailedSuccess({ data, details });
+  try {
+    const data = await writeFile(path, text, {
+      encoding: NODE_FS_DEFAULT_CHARACTER_ENCODING,
+    });
+    return createDetailedSuccess({ data, details });
+  } catch (error) {
+    const operation = `write text to file at ${path}`;
+    return createDetailedFailure({
+      details,
+      error: new UnexpectedError({
+        message: composeErrorMessage({ operation }),
+        cause: error,
+      }),
+    });
+  }
 }
