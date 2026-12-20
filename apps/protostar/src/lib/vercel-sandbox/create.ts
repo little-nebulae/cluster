@@ -1,4 +1,7 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/cluster-core";
 import type { Except } from "type-fest";
 
 import {
@@ -18,7 +21,10 @@ type CreateVercelSandboxParams = NonNullable<
 export async function createVercelSandbox({
   env = {},
   ...params
-}: CreateVercelSandboxParams = {}) {
+}: CreateVercelSandboxParams = {}): AsyncDetailedResult<
+  Sandbox & AsyncDisposable,
+  UnexpectedError
+> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/create.ts",
