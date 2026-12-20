@@ -9,7 +9,7 @@ import {
 } from "@little-nebulae/cluster-core";
 import { Sandbox } from "@vercel/sandbox";
 
-import { env } from "@/config/env";
+import { processEnv } from "@/config/env";
 
 type CreateVercelSandboxParams = NonNullable<
   Except<Parameters<typeof Sandbox.create>[0], "teamId" | "projectId" | "token">
@@ -27,9 +27,9 @@ export async function createVercelSandbox(
   try {
     const sandbox = await Sandbox.create({
       ...params,
-      teamId: env.VERCEL_TEAM_ID,
-      projectId: env.VERCEL_PROJECT_ID,
-      token: env.VERCEL_TOKEN,
+      teamId: processEnv.VERCEL_TEAM_ID,
+      projectId: processEnv.VERCEL_PROJECT_ID,
+      token: processEnv.VERCEL_TOKEN,
     });
     return createDetailedSuccess({ details, data: sandbox });
   } catch (error) {

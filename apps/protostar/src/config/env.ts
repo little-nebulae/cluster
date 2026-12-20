@@ -6,4 +6,4 @@ const EnvSchema = type({
   VERCEL_TOKEN: "string.nonblank",
 });
 
-export const env = EnvSchema.assert(process.env);
+export const processEnv = EnvSchema.assert(process.env);
