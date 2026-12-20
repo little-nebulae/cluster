@@ -13,6 +13,7 @@
     "build:libs": "turbo run build --filter=./libs/*",
     "build:all": "turbo run build",
     "protostar": "pnpm --filter @little-nebulae/cluster-protostar start",
+    "try:core": "pnpm --filter @little-nebulae/cluster-core try",
     "try:protostar": "pnpm --filter @little-nebulae/cluster-protostar try"
   },
   "devDependencies": {
