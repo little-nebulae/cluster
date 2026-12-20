@@ -1,14 +1,16 @@
-import type { AnyBaseErrorMeta, BaseErrorCore } from "@/error/kinds/base/core";
+import type { JsonValue } from "type-fest";
+
 import type {
-  AnySerializedBaseErrorMeta,
+  BaseErrorCore,
+  BaseErrorMeta,
   SerializedBaseError,
-} from "@/error/kinds/base/serialized";
-import type { JsonValue } from "@/json/types";
+  SerializedBaseErrorMeta,
+} from "@/error/kinds/base/types";
 
 export abstract class BaseError<
   TCode extends string,
   TCause,
-  TMeta extends AnyBaseErrorMeta,
+  TMeta extends BaseErrorMeta,
 >
   extends Error
   implements BaseErrorCore<TCode, TMeta>
@@ -37,5 +39,5 @@ export abstract class BaseError<
 
   abstract serialize(
     ...args: unknown[]
-  ): SerializedBaseError<TCode, JsonValue, AnySerializedBaseErrorMeta>;
+  ): SerializedBaseError<TCode, JsonValue, SerializedBaseErrorMeta>;
 }
