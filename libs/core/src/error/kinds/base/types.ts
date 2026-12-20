@@ -8,3 +8,5 @@ export interface BaseErrorCore<
   message: string;
   meta: TMeta;
 }
+
+export type AnyBaseErrorCore = BaseErrorCore<string, BaseErrorMeta>;
