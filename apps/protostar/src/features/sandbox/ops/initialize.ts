@@ -1,4 +1,9 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+  UnexpectedError,
+} from "@little-nebulae/cluster-core";
+import type { Sandbox } from "@vercel/sandbox";
 
 import {
   createDetailedFailure,
@@ -9,7 +14,10 @@ import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbo
 import { vercelSandboxCreate } from "@/lib/vercel-sandbox/ops/create";
 import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/make-directory";
 
-export async function initializeSandbox() {
+export async function initializeSandbox(): AsyncDetailedResult<
+  Sandbox & AsyncDisposable,
+  UnexpectedError
+> {
   const startingDetails = {
     source:
       "@little-nebulae/cluster-protostar/src/features/sandbox/ops/initialize.ts",
