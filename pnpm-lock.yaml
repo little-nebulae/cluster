@@ -297,6 +297,9 @@ importers:
       '@oxc-node/cli':
         specifier: 'catalog:'
         version: 1.0.4
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       arktype:
         specifier: 'catalog:'
         version: 3.0.10

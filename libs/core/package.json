@@ -28,6 +28,7 @@
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
     "@little-nebulae/cluster-typescript-config": "workspace:*",
     "@oxc-node/cli": "catalog:",
+    "@types/node": "catalog:",
     "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
