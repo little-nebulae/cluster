@@ -18,7 +18,7 @@ type CreateVercelSandboxParams = NonNullable<
   Except<Parameters<typeof Sandbox.create>[0], "teamId" | "projectId" | "token">
 >;
 
-export async function createVercelSandbox({
+export async function vercelSandboxCreate({
   env = {},
   ...params
 }: CreateVercelSandboxParams = {}): AsyncDetailedResult<
