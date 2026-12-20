@@ -1,7 +1,12 @@
 import type { ResultDetails } from "@little-nebulae/cluster-core";
 import type { Sandbox } from "@vercel/sandbox";
 
-import { createDetailedSuccess } from "@little-nebulae/cluster-core";
+import {
+  composeErrorMessage,
+  createDetailedFailure,
+  createDetailedSuccess,
+  UnexpectedError,
+} from "@little-nebulae/cluster-core";
 
 export async function vercelSandboxMakeDirectory({
   sandbox,
@@ -18,6 +23,18 @@ export async function vercelSandboxMakeDirectory({
     input: { sandboxName: sandbox.name, path, recursive },
   } satisfies ResultDetails;
 
-  const createdPath = await sandbox.fs.mkdir(path, { recursive });
-  return createDetailedSuccess({ details, data: createdPath });
+  try {
+    const createdPath = await sandbox.fs.mkdir(path, { recursive });
+    return createDetailedSuccess({ details, data: createdPath });
+  } catch (error) {
+    return createDetailedFailure({
+      details,
+      error: new UnexpectedError({
+        message: composeErrorMessage({
+          operation: `make ${path} directory ${recursive ? "recursively" : "non-recursively"} in ${details.input.sandboxName} sandbox`,
+        }),
+        cause: error,
+      }),
+    });
+  }
 }
