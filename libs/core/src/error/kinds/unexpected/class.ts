@@ -1,20 +1,20 @@
-import type { AnySerializedBaseErrorMeta } from "@/error/kinds/base/serialized";
+import type { SerializedBaseErrorMeta } from "@/error/kinds/base/types";
+import type { UnexpectedErrorCode } from "@/error/kinds/unexpected/code";
 import type {
-  UnexpectedErrorCode,
+  SerializedUnexpectedError,
   UnexpectedErrorCore,
-} from "@/error/kinds/unexpected/core";
-import type { SerializedUnexpectedError } from "@/error/kinds/unexpected/serialized";
+} from "@/error/kinds/unexpected/types";
 import type { SerializeUnknownErrorOptions } from "@/error/utils/serialize-error";
 
 import { BaseError } from "@/error/kinds/base/class";
-import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/core";
+import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/code";
 import {
   DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM,
   serializeUnknownError,
 } from "@/error/utils/serialize-error";
 
 export class UnexpectedError
-  extends BaseError<UnexpectedErrorCode, unknown, AnySerializedBaseErrorMeta>
+  extends BaseError<UnexpectedErrorCode, unknown, SerializedBaseErrorMeta>
   implements UnexpectedErrorCore
 {
   readonly code = UNEXPECTED_ERROR_CODE;
@@ -26,7 +26,7 @@ export class UnexpectedError
   }: {
     message: string;
     cause: unknown;
-    meta?: AnySerializedBaseErrorMeta;
+    meta?: SerializedBaseErrorMeta;
   }) {
     super({ message, cause, meta });
     this.name = "UnexpectedError";
