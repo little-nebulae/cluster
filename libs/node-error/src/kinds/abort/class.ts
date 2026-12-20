@@ -10,14 +10,14 @@ import {
 import type {
   NodeAbortErrorCode,
   NodeAbortErrorCore,
-} from "@/kinds/abort/core";
-import type {
   SerializedNodeAbortError,
   SerializedNodeAbortErrorCause,
-} from "@/kinds/abort/serialized";
+} from "@/kinds/abort/types";
 
-import { NODE_ABORT_ERROR_CODE } from "@/kinds/abort/core";
-import { NODE_ABORT_ERROR_CAUSE_CODE } from "@/kinds/abort/serialized";
+import {
+  NODE_ABORT_ERROR_CAUSE_CODE,
+  NODE_ABORT_ERROR_CODE,
+} from "@/kinds/abort/constants";
 
 export interface NodeAbortErrorCause extends Except<
   SerializedNodeAbortErrorCause,
