@@ -1,8 +1,3 @@
-// Json
-export type * from "@/json/types";
-export * from "@/json/schemas";
-export * from "@/json/ops";
-
 // Error
 export * from "@/error/utils/compose-error-message";
 export * from "@/error/utils/serialize-error";
