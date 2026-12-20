@@ -28,3 +28,9 @@ export const JsonArraySchema = JsonScope.resolve("JsonArray");
 export const JsonValueSchema = JsonScope.resolve("JsonValue");
 
 export const JsonTextSchema = type("string.json").as<JsonText>();
+
+// JsonObjectSchema is defined as "Record<string, JsonValue>"
+// this definition makes it unusable as a constraint for other schemas
+// because ArkType will throw whenever they declare a named props, like { name: "string" }
+// This schema exists not for validation but for constraints in generics schemas.
+export const JsonObjectConstraint = type("object").as<JsonObject>();
