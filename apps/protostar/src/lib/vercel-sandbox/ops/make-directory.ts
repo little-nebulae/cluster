@@ -15,7 +15,7 @@ export async function vercelSandboxMakeDirectory({
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/make-directory.ts",
-    input: { sandbox, path, recursive },
+    input: { sandboxName: sandbox.name, path, recursive },
   } satisfies ResultDetails;
 
   const createdPath = await sandbox.fs.mkdir(path, { recursive });
