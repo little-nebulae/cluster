@@ -24,6 +24,7 @@ export function unwrapResult<TData>(
   throw new UnexpectedError({
     message: error.message,
     cause: error,
+    meta: null,
   });
 }
 
