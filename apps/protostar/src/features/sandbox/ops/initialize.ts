@@ -1,6 +1,9 @@
 import type { ResultDetails } from "@little-nebulae/cluster-core";
 
-import { createDetailedFailure } from "@little-nebulae/cluster-core";
+import {
+  createDetailedFailure,
+  createDetailedSuccess,
+} from "@little-nebulae/cluster-core";
 
 import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbox/constants";
 import { vercelSandboxCreate } from "@/lib/vercel-sandbox/ops/create";
@@ -38,4 +41,12 @@ export async function initializeSandbox() {
       },
     });
   }
+
+  return createDetailedSuccess({
+    data: sandbox,
+    details: {
+      ...startingDetails,
+      children: [createSandboxResult, makeDirectoryResult],
+    },
+  });
 }
