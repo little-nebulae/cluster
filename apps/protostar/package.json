@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "oxnode --env-file=.env.local ./src/index.ts",
-    "try": "oxnode --env-file=.env.local ./src/try.ts"
+    "try": "oxnode --env-file=.env.local ./src/try.ts",
+    "type:check": "tsc --noEmit"
   },
   "dependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
