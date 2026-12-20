@@ -27,7 +27,7 @@ export async function vercelSandboxCreate({
 > {
   const details = {
     source:
-      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/create.ts",
+      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/create.ts",
     input: params,
   } satisfies ResultDetails;
 
