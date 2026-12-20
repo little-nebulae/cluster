@@ -17,7 +17,15 @@ export const JsonScope: Scope<{
   JsonValue: JsonValue;
 }> = scope({
   JsonPrimitive: "string | number | boolean | null",
-  JsonObject: "Record<string, JsonValue>",
+  JsonObject: () =>
+    JsonScope.type("Record<string, JsonValue>").narrow((value, context) => {
+      const proto = Object.getPrototypeOf(value);
+      return (
+        proto === Object.prototype ||
+        proto === null ||
+        context.mustBe("plain object")
+      );
+    }),
   JsonArray: "JsonValue[]",
   JsonValue: "JsonPrimitive | JsonObject | JsonArray",
 });
