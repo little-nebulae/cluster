@@ -9,8 +9,6 @@ export * from "@/error/utils/error-object-schema";
 export * from "@/error/utils/serialize-error";
 export * from "@/error/utils/is-error";
 
-export * from "@/error/kinds/base/core";
-export * from "@/error/kinds/base/serialized";
 export * from "@/error/kinds/base/class";
 
 export * from "@/error/kinds/unexpected/core";
