@@ -12,17 +12,17 @@ export async function initializeSandbox() {
       "@little-nebulae/cluster-protostar/src/features/sandbox/ops/initialize.ts",
   } satisfies ResultDetails;
 
-  const createResult = await vercelSandboxCreate();
-  if (!createResult.success) {
+  const createSandboxResult = await vercelSandboxCreate();
+  if (!createSandboxResult.success) {
     return createDetailedFailure({
-      error: createResult.error,
+      error: createSandboxResult.error,
       details: {
         ...startingDetails,
-        children: [createResult],
+        children: [createSandboxResult],
       },
     });
   }
-  const sandbox = createResult.data;
+  const sandbox = createSandboxResult.data;
 
   const makeDirectoryResult = await vercelSandboxMakeDirectory({
     sandbox,
@@ -34,7 +34,7 @@ export async function initializeSandbox() {
       error: makeDirectoryResult.error,
       details: {
         ...startingDetails,
-        children: [createResult, makeDirectoryResult],
+        children: [createSandboxResult, makeDirectoryResult],
       },
     });
   }
