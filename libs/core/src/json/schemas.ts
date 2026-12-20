@@ -23,7 +23,7 @@ export const JsonScope: Scope<{
       return (
         proto === Object.prototype ||
         proto === null ||
-        context.mustBe("plain object")
+        context.mustBe("a plain object")
       );
     }),
   JsonArray: "JsonValue[]",
