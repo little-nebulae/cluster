@@ -5,6 +5,7 @@ export * from "@/json/ops";
 
 // Error
 export * from "@/error/utils/compose-error-message";
+export * from "@/error/utils/error-object-schema";
 export * from "@/error/utils/serialize-error";
 export * from "@/error/utils/is-error";
 
