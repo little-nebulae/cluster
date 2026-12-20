@@ -1,0 +1,21 @@
+{
+  "name": "@little-nebulae/cluster-protostar",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "oxnode ./src/index.ts",
+    "try": "oxnode ./src/try.ts"
+  },
+  "dependencies": {
+    "@little-nebulae/cluster-core": "workspace:*",
+    "arktype": "catalog:"
+  },
+  "devDependencies": {
+    "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "@oxc-node/cli": "catalog:",
+    "@types/node": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:"
+  }
+}
