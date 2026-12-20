@@ -26,7 +26,7 @@ export async function nodeRunCommand({
   env = process.env,
 }: SpawnChildProcessOptions): AsyncDetailedResult<
   ChildProcessOutput,
-  NodeSystemError<"NO_ENTRY", null> | UnexpectedError
+  NodeSystemError<"NO_ENTRY", null> | UnexpectedError<unknown, null>
 > {
   const details = {
     source: "@little-nebulae/cluster-node-child-process/src/ops/run.ts",
@@ -60,6 +60,7 @@ export async function nodeRunCommand({
       error: new UnexpectedError({
         message: composeErrorMessage({ operation }),
         cause: error,
+        meta: null,
       }),
     });
   }
