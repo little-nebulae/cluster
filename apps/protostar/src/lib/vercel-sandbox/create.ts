@@ -15,9 +15,10 @@ type CreateVercelSandboxParams = NonNullable<
   Except<Parameters<typeof Sandbox.create>[0], "teamId" | "projectId" | "token">
 >;
 
-export async function createVercelSandbox(
-  params: CreateVercelSandboxParams = {},
-) {
+export async function createVercelSandbox({
+  env = {},
+  ...params
+}: CreateVercelSandboxParams = {}) {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/create.ts",
@@ -27,6 +28,7 @@ export async function createVercelSandbox(
   try {
     const sandbox = await Sandbox.create({
       ...params,
+      env,
       teamId: processEnv.VERCEL_TEAM_ID,
       projectId: processEnv.VERCEL_PROJECT_ID,
       token: processEnv.VERCEL_TOKEN,
