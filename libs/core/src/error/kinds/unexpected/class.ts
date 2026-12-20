@@ -1,20 +1,20 @@
-import type { SerializedBaseErrorMeta } from "@/error/kinds/base/types";
+import type { JsonValue } from "type-fest";
+
+import type {
+  BaseErrorMeta,
+  SerializedBaseErrorMeta,
+} from "@/error/kinds/base/types";
 import type { UnexpectedErrorCode } from "@/error/kinds/unexpected/code";
 import type {
   SerializedUnexpectedError,
   UnexpectedErrorCore,
 } from "@/error/kinds/unexpected/types";
-import type { SerializeUnknownErrorOptions } from "@/error/utils/serialize-error";
 
 import { BaseError } from "@/error/kinds/base/class";
 import { UNEXPECTED_ERROR_CODE } from "@/error/kinds/unexpected/code";
-import {
-  DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM,
-  serializeUnknownError,
-} from "@/error/utils/serialize-error";
 
-export class UnexpectedError
-  extends BaseError<UnexpectedErrorCode, unknown, SerializedBaseErrorMeta>
+export class UnexpectedError<TCause, TMeta extends BaseErrorMeta>
+  extends BaseError<UnexpectedErrorCode, TCause, TMeta>
   implements UnexpectedErrorCore
 {
   readonly code = UNEXPECTED_ERROR_CODE;
@@ -22,27 +22,33 @@ export class UnexpectedError
   constructor({
     message,
     cause,
-    meta = null,
+    meta,
   }: {
     message: string;
-    cause: unknown;
-    meta?: SerializedBaseErrorMeta;
+    cause: TCause;
+    meta: TMeta;
   }) {
     super({ message, cause, meta });
     this.name = "UnexpectedError";
   }
 
-  serialize({
-    maxDepth = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.MAX_DEPTH,
-    useToJSON = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.USE_TO_JSON,
-  }: SerializeUnknownErrorOptions = {}): SerializedUnexpectedError {
+  serialize<
+    TSerializedCause extends JsonValue,
+    TSerializedMeta extends SerializedBaseErrorMeta,
+  >({
+    serializeCause,
+    serializeMeta,
+  }: {
+    serializeCause: (cause: TCause) => TSerializedCause;
+    serializeMeta: (meta: TMeta) => TSerializedMeta;
+  }): SerializedUnexpectedError<TSerializedCause, TSerializedMeta> {
     return {
       name: this.name,
       message: this.message,
-      cause: serializeUnknownError(this.cause, { maxDepth, useToJSON }),
+      cause: serializeCause(this.cause),
       stack: this.stack ?? "",
       code: this.code,
-      meta: this.meta,
+      meta: serializeMeta(this.meta),
     };
   }
 }
