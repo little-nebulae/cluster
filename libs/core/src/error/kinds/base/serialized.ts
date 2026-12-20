@@ -1,8 +1,7 @@
-import { type } from "arktype";
-
 import type { JsonValue } from "@/json/types";
 
 import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/core";
+import { ErrorObjectSchema } from "@/error/utils/error-object-schema";
 import { JsonScope, JsonValueSchema } from "@/json/schemas";
 
 export const AnySerializedBaseErrorMetaSchema =
@@ -15,7 +14,7 @@ export const SerializedBaseErrorSchema = JsonScope.generic(
   ["TSerializedCause", "JsonValue"],
   ["TSerializedMeta", AnySerializedBaseErrorMetaSchema],
 )({
-  "...": type.instanceOf(Error),
+  "...": ErrorObjectSchema,
   code: "TCode",
   cause: "TSerializedCause",
   meta: "TSerializedMeta",
