@@ -16,7 +16,7 @@ import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/make-direct
 
 export async function initializeSandbox(): AsyncDetailedResult<
   Sandbox & AsyncDisposable,
-  UnexpectedError
+  UnexpectedError<unknown, null>
 > {
   const startingDetails = {
     source:

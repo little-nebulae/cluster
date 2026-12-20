@@ -17,7 +17,7 @@ export async function vercelSandboxWriteFiles({
 }: {
   sandbox: Sandbox;
   files: { path: string; content: string | Uint8Array; mode?: number }[];
-}): AsyncDetailedResult<void, UnexpectedError> {
+}): AsyncDetailedResult<void, UnexpectedError<unknown, null>> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/write-files.ts",
@@ -35,6 +35,7 @@ export async function vercelSandboxWriteFiles({
           operation: `write ${files.length} to Vercel sandbox`,
         }),
         cause: error,
+        meta: null,
       }),
     });
   }

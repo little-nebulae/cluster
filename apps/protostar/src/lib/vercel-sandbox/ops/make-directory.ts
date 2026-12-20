@@ -19,7 +19,7 @@ export async function vercelSandboxMakeDirectory({
   sandbox: Sandbox;
   path: string;
   recursive?: boolean;
-}): AsyncDetailedResult<string | undefined, UnexpectedError> {
+}): AsyncDetailedResult<string | undefined, UnexpectedError<unknown, null>> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/make-directory.ts",
@@ -37,6 +37,7 @@ export async function vercelSandboxMakeDirectory({
           operation: `make ${path} directory ${recursive ? "recursively" : "non-recursively"} in ${details.input.sandboxName} sandbox`,
         }),
         cause: error,
+        meta: null,
       }),
     });
   }

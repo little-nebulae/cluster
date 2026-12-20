@@ -23,7 +23,7 @@ export async function vercelSandboxCreate({
   ...params
 }: CreateVercelSandboxParams = {}): AsyncDetailedResult<
   Sandbox & AsyncDisposable,
-  UnexpectedError
+  UnexpectedError<unknown, null>
 > {
   const details = {
     source:
@@ -46,6 +46,7 @@ export async function vercelSandboxCreate({
       error: new UnexpectedError({
         message: composeErrorMessage({ operation: "create Vercel sandbox" }),
         cause: error,
+        meta: null,
       }),
     });
   }

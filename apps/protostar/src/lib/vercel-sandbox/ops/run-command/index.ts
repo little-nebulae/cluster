@@ -22,7 +22,7 @@ export async function vercelSandboxRunCommand({
   cwd?: string;
   env?: Record<string, string>;
   timeoutMs?: number;
-}): AsyncDetailedResult<CommandFinished, UnexpectedError> {
+}): AsyncDetailedResult<CommandFinished, UnexpectedError<unknown, null>> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/run-command/index.ts",
@@ -40,6 +40,7 @@ export async function vercelSandboxRunCommand({
           operation: `run "${params.cmd + params.args ? params.args?.join(" ") : ""}" command from "${params.cwd ?? sandbox.cwd}" path inside ${sandbox.name} sandbox`,
         }),
         cause: error,
+        meta: null,
       }),
     });
   }
