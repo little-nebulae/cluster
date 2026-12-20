@@ -1,4 +1,4 @@
-import type { AnyBaseErrorCore } from "@/error/kinds/base/core";
+import type { AnyBaseErrorCore } from "@/error/kinds/base/types";
 import type { Failure, Success } from "@/result/types";
 
 export interface PerformanceDetails {

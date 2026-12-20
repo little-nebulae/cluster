@@ -1,4 +1,4 @@
-import type { AnyBaseErrorCore } from "@/error/kinds/base/core";
+import type { AnyBaseErrorCore } from "@/error/kinds/base/types";
 import type { AsyncResult, Failure, Result, Success } from "@/result/types";
 
 import { UnexpectedError } from "@/error/kinds/unexpected/class";
