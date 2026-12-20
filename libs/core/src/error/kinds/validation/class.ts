@@ -2,15 +2,15 @@ import type { ArkErrors } from "arktype";
 
 import { flatMessagesByPath } from "arktype";
 
+import type { ValidationErrorCode } from "@/error/kinds/validation/code";
 import type {
-  ValidationErrorCode,
+  SerializedValidationError,
   ValidationErrorCore,
   ValidationErrorMeta,
-} from "@/error/kinds/validation/core";
-import type { SerializedValidationError } from "@/error/kinds/validation/serialized";
+} from "@/error/kinds/validation/types";
 
 import { BaseError } from "@/error/kinds/base/class";
-import { VALIDATION_ERROR_CODE } from "@/error/kinds/validation/core";
+import { VALIDATION_ERROR_CODE } from "@/error/kinds/validation/code";
 
 export class ValidationError
   extends BaseError<ValidationErrorCode, ArkErrors, ValidationErrorMeta>
