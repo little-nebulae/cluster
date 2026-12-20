@@ -2,25 +2,17 @@ import type { JsonValue } from "@/json/types";
 
 import { AnyBaseErrorCodeSchema } from "@/error/kinds/base/core";
 import { ErrorObjectSchema } from "@/error/utils/error-object-schema";
-import {
-  JsonObjectConstraint,
-  JsonScope,
-  JsonValueSchema,
-} from "@/json/schemas";
+import { JsonScope, JsonValueSchema } from "@/json/schemas";
 
 export const AnySerializedBaseErrorMetaSchema =
   JsonScope.type("JsonObject | null");
 export type AnySerializedBaseErrorMeta =
   typeof AnySerializedBaseErrorMetaSchema.infer;
 
-// This exists because AnySerializedBaseErrorMetaSchema cannot be used as a generic constraint
-export const AnySerializedBaseErrorMetaConstraint =
-  JsonObjectConstraint.or("null");
-
 export const SerializedBaseErrorSchema = JsonScope.generic(
   ["TCode", AnyBaseErrorCodeSchema],
   ["TSerializedCause", "JsonValue"],
-  ["TSerializedMeta", AnySerializedBaseErrorMetaConstraint],
+  ["TSerializedMeta", AnySerializedBaseErrorMetaSchema],
 )({
   "...": ErrorObjectSchema,
   code: "TCode",

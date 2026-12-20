@@ -9,6 +9,7 @@ export const ValidationErrorCodeSchema = type.unit(VALIDATION_ERROR_CODE);
 export const ValidationErrorMetaSchema = type({
   issues: "Record<string, string[]>",
   count: "number.integer > 0",
+  "+": "reject",
 });
 export type ValidationErrorMeta = typeof ValidationErrorMetaSchema.infer;
 
