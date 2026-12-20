@@ -23,7 +23,7 @@ export async function resolveRealPath(
   path: string,
 ): AsyncDetailedResult<
   string,
-  NodeSystemError<"NO_ENTRY", null> | UnexpectedError
+  NodeSystemError<"NO_ENTRY", null> | UnexpectedError<unknown, null>
 > {
   const details = {
     source: "@little-nebulae/cluster-node-fs/src/entry/resolve-real-path.ts",
@@ -58,6 +58,7 @@ export async function resolveRealPath(
       error: new UnexpectedError({
         message: composeErrorMessage({ operation }),
         cause: error,
+        meta: null,
       }),
     });
   }

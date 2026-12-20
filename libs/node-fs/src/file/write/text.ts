@@ -19,7 +19,7 @@ export async function nodeWriteFileText({
 }: {
   path: string;
   text: string;
-}): AsyncDetailedResult<void, UnexpectedError> {
+}): AsyncDetailedResult<void, UnexpectedError<unknown, null>> {
   const details = {
     source: "@little-nebulae/cluster-node-fs/src/file/write/text.ts",
     input: { path, text },
@@ -37,6 +37,7 @@ export async function nodeWriteFileText({
       error: new UnexpectedError({
         message: composeErrorMessage({ operation }),
         cause: error,
+        meta: null,
       }),
     });
   }
