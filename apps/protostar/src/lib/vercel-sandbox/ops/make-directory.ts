@@ -1,4 +1,7 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/cluster-core";
 import type { Sandbox } from "@vercel/sandbox";
 
 import {
@@ -16,7 +19,7 @@ export async function vercelSandboxMakeDirectory({
   sandbox: Sandbox;
   path: string;
   recursive?: boolean;
-}) {
+}): AsyncDetailedResult<string | undefined, UnexpectedError> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/make-directory.ts",
