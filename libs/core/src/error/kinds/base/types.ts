@@ -1,5 +1,6 @@
 import type { JsonObject, JsonValue } from "type-fest";
 
+// Core types
 export type BaseErrorMeta = Record<string, unknown> | null;
 
 export interface BaseErrorCore<
@@ -13,6 +14,7 @@ export interface BaseErrorCore<
 
 export type AnyBaseErrorCore = BaseErrorCore<string, BaseErrorMeta>;
 
+// Serialized types
 export type SerializedBaseErrorMeta = JsonObject | null;
 
 export interface SerializedBaseError<
