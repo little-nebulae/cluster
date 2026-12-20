@@ -1,11 +1,10 @@
-import type { JsonValue } from "type-fest";
-
 import type {
   BaseErrorCore,
   SerializedBaseError,
   SerializedBaseErrorMeta,
 } from "@/error/kinds/base/types";
 import type { UnexpectedErrorCode } from "@/error/kinds/unexpected/code";
+import type { UnknownErrorObject } from "@/error/utils/serialize-error";
 
 export type UnexpectedErrorCore = BaseErrorCore<
   UnexpectedErrorCode,
@@ -14,6 +13,6 @@ export type UnexpectedErrorCore = BaseErrorCore<
 
 export type SerializedUnexpectedError = SerializedBaseError<
   UnexpectedErrorCode,
-  JsonValue,
+  UnknownErrorObject,
   SerializedBaseErrorMeta
 >;

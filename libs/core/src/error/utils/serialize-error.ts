@@ -1,10 +1,9 @@
-import type { Options } from "serialize-error";
+import type { Options, ErrorObject } from "serialize-error";
 
 import { serializeError } from "serialize-error";
 
-import { JsonValueSchema } from "@/json/schemas";
-
 export type SerializeUnknownErrorOptions = Options;
+export type UnknownErrorObject = ErrorObject;
 
 export const DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM = {
   MAX_DEPTH: 50,
@@ -17,7 +16,7 @@ export function serializeUnknownError(
     maxDepth = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.MAX_DEPTH,
     useToJSON = DEFAULT_SERIALIZE_UNKNOWN_ERROR_OPTION_ENUM.USE_TO_JSON,
   }: SerializeUnknownErrorOptions = {},
-) {
+): UnknownErrorObject {
   const errorObject = serializeError(error, { maxDepth, useToJSON });
-  return JsonValueSchema.assert(errorObject);
+  return errorObject;
 }
