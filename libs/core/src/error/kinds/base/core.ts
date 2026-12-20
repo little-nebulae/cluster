@@ -2,8 +2,11 @@ import { type } from "arktype";
 
 export const AnyBaseErrorCodeSchema = type("string.nonblank");
 
-export const AnyBaseErrorMetaSchema = type("Record<string, unknown> | null");
-export type AnyBaseErrorMeta = typeof AnyBaseErrorMetaSchema.infer;
+export type AnyBaseErrorMeta = Record<string, unknown> | null;
+// Don't use Record<string, unknown> as a generic constraint
+// Because ArkType doesn't allow named props to be assigned
+export const AnyBaseErrorMetaSchema =
+  type("object | null").as<AnyBaseErrorMeta>();
 
 export const BaseErrorCoreSchema = type.generic(
   ["TCode", AnyBaseErrorCodeSchema],
