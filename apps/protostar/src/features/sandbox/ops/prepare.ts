@@ -14,13 +14,13 @@ import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbo
 import { vercelSandboxCreate } from "@/lib/vercel-sandbox/ops/create";
 import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-directory";
 
-export async function initializeSandbox(): AsyncDetailedResult<
+export async function prepareSandbox(): AsyncDetailedResult<
   Sandbox & AsyncDisposable,
   UnexpectedError<unknown, null>
 > {
   const startingDetails = {
     source:
-      "@little-nebulae/cluster-protostar/src/features/sandbox/ops/initialize.ts",
+      "@little-nebulae/cluster-protostar/src/features/sandbox/ops/prepare.ts",
   } satisfies ResultDetails;
 
   const createSandboxResult = await vercelSandboxCreate();
