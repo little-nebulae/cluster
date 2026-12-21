@@ -1,0 +1,47 @@
+import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type { Except } from "type-fest";
+
+import { createDetailedFailure } from "@little-nebulae/cluster-core";
+
+import type { VercelSandboxRunCommandParams } from "@/lib/vercel-sandbox/ops/cmd/run";
+
+import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbox/constants";
+import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-directory";
+
+export interface RunScriptParams extends Except<
+  VercelSandboxRunCommandParams,
+  "cmd" | "args"
+> {
+  script: string;
+}
+
+export async function runScript({
+  sandbox,
+  script,
+  env = {},
+  ...params
+}: RunScriptParams) {
+  const turnName = new Date().toISOString();
+  const turnPath =
+    `${SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH}/${turnName}` as const;
+  const scriptPath = `${turnPath}/script.js` as const;
+
+  const { name, status } = sandbox;
+  const startingDetails = {
+    source:
+      "@little-nebulae/cluster-protostar/src/features/sandbox/ops/prepare.ts",
+    input: { sandbox: { name, status }, script, scriptPath, ...params },
+  } satisfies ResultDetails;
+
+  const makeTurnDirectoryResult = await vercelSandboxMakeDirectory({
+    sandbox,
+    path: turnPath,
+    recursive: true,
+  });
+  if (!makeTurnDirectoryResult.success) {
+    return createDetailedFailure({
+      error: makeTurnDirectoryResult.error,
+      details: { ...startingDetails, children: [makeTurnDirectoryResult] },
+    });
+  }
+}

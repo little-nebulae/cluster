@@ -11,18 +11,23 @@ import {
   UnexpectedError,
 } from "@little-nebulae/cluster-core";
 
-export async function vercelSandboxRunCommand({
-  sandbox,
-  env = {},
-  ...params
-}: {
+export interface VercelSandboxRunCommandParams {
   sandbox: Sandbox;
   cmd: string;
   args?: string[];
   cwd?: string;
   env?: Record<string, string>;
   timeoutMs?: number;
-}): AsyncDetailedResult<CommandFinished, UnexpectedError<unknown, null>> {
+}
+
+export async function vercelSandboxRunCommand({
+  sandbox,
+  env = {},
+  ...params
+}: VercelSandboxRunCommandParams): AsyncDetailedResult<
+  CommandFinished,
+  UnexpectedError<unknown, null>
+> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/cmd/run.ts",
