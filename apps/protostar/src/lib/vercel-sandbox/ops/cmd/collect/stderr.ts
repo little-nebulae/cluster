@@ -11,15 +11,14 @@ import {
   UnexpectedError,
 } from "@little-nebulae/cluster-core";
 
-import { vercelSandboxCollectFinishedCommandProperties } from "@/lib/vercel-sandbox/utils/collect-properties";
-
 export async function vercelSandboxCollectFinishedCommandStderr(
   command: CommandFinished,
 ): AsyncDetailedResult<string, UnexpectedError<unknown, null>> {
+  const { cmdId } = command;
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/cmd/collect/stderr.ts",
-    input: vercelSandboxCollectFinishedCommandProperties(command),
+    input: { cmdId },
   } satisfies ResultDetails;
 
   try {
