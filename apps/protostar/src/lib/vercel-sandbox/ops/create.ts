@@ -14,7 +14,7 @@ import { Sandbox } from "@vercel/sandbox";
 
 import { processEnv } from "@/config/env";
 
-type CreateVercelSandboxParams = NonNullable<
+export type CreateVercelSandboxParams = NonNullable<
   Except<Parameters<typeof Sandbox.create>[0], "teamId" | "projectId" | "token">
 >;
 
