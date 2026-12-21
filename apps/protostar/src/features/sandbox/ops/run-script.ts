@@ -1,7 +1,10 @@
 import type { ResultDetails } from "@little-nebulae/cluster-core";
 import type { Except } from "type-fest";
 
-import { createDetailedFailure } from "@little-nebulae/cluster-core";
+import {
+  createDetailedFailure,
+  createDetailedSuccess,
+} from "@little-nebulae/cluster-core";
 
 import type { VercelSandboxRunCommandParams } from "@/lib/vercel-sandbox/ops/cmd/run";
 
@@ -106,4 +109,18 @@ export async function runScript({
     });
   }
   const output = collectOutputResult.data;
+
+  const { exitCode, cwd, durationMs } = command;
+  return createDetailedSuccess({
+    data: { output, exitCode, cwd, durationMs },
+    details: {
+      ...startingDetails,
+      children: [
+        makeTurnDirectoryResult,
+        writeScriptFileResult,
+        runScriptResult,
+        collectOutputResult,
+      ],
+    },
+  });
 }
