@@ -12,7 +12,7 @@ import {
 
 import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbox/constants";
 import { vercelSandboxCreate } from "@/lib/vercel-sandbox/ops/create";
-import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/make-directory";
+import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-directory";
 
 export async function initializeSandbox(): AsyncDetailedResult<
   Sandbox & AsyncDisposable,

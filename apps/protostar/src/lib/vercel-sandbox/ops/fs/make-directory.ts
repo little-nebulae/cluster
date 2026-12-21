@@ -22,7 +22,7 @@ export async function vercelSandboxMakeDirectory({
 }): AsyncDetailedResult<string | undefined, UnexpectedError<unknown, null>> {
   const details = {
     source:
-      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/make-directory.ts",
+      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/fs/make-directory.ts",
     input: { sandboxName: sandbox.name, path, recursive },
   } satisfies ResultDetails;
 

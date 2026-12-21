@@ -20,7 +20,7 @@ export async function vercelSandboxWriteFiles({
 }): AsyncDetailedResult<void, UnexpectedError<unknown, null>> {
   const details = {
     source:
-      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/write-files.ts",
+      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/fs/write-files.ts",
     input: { sandboxName: sandbox.name, files },
   } satisfies ResultDetails;
 
