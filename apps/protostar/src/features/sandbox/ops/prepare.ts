@@ -19,7 +19,7 @@ import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-dir
 export async function prepareSandbox({
   env = {},
   ...params
-}: CreateVercelSandboxParams): AsyncDetailedResult<
+}: CreateVercelSandboxParams = {}): AsyncDetailedResult<
   Sandbox & AsyncDisposable,
   UnexpectedError<unknown, null>
 > {
