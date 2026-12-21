@@ -1,4 +1,4 @@
-import type { Sandbox } from "@vercel/sandbox";
+import type { CommandFinished, Sandbox } from "@vercel/sandbox";
 
 export function vercelSandboxCollectProperties(sandbox: Sandbox) {
   const {
@@ -70,4 +70,11 @@ export function vercelSandboxCollectProperties(sandbox: Sandbox) {
     totalIngressBytes,
     totalEgressBytes,
   };
+}
+
+export function vercelSandboxCollectFinishedCommandProperties(
+  command: CommandFinished,
+) {
+  const { exitCode, durationMs, cmdId, cwd, startedAt } = command;
+  return { exitCode, durationMs, cmdId, cwd, startedAt };
 }
