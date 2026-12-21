@@ -7,6 +7,7 @@ import type { VercelSandboxRunCommandParams } from "@/lib/vercel-sandbox/ops/cmd
 
 import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbox/constants";
 import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-directory";
+import { vercelSandboxWriteFiles } from "@/lib/vercel-sandbox/ops/fs/write-files";
 
 export interface RunScriptParams extends Except<
   VercelSandboxRunCommandParams,
@@ -42,6 +43,25 @@ export async function runScript({
     return createDetailedFailure({
       error: makeTurnDirectoryResult.error,
       details: { ...startingDetails, children: [makeTurnDirectoryResult] },
+    });
+  }
+
+  const writeScriptFileResult = await vercelSandboxWriteFiles({
+    sandbox,
+    files: [
+      {
+        path: scriptPath,
+        content: script,
+      },
+    ],
+  });
+  if (!writeScriptFileResult.success) {
+    return createDetailedFailure({
+      error: writeScriptFileResult.error,
+      details: {
+        ...startingDetails,
+        children: [makeTurnDirectoryResult, writeScriptFileResult],
+      },
     });
   }
 }
