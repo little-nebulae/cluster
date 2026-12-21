@@ -6,6 +6,7 @@ import { createDetailedFailure } from "@little-nebulae/cluster-core";
 import type { VercelSandboxRunCommandParams } from "@/lib/vercel-sandbox/ops/cmd/run";
 
 import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbox/constants";
+import { vercelSandboxCollectFinishedCommandOutput } from "@/lib/vercel-sandbox/ops/cmd/collect/output";
 import { vercelSandboxRunCommand } from "@/lib/vercel-sandbox/ops/cmd/run";
 import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-directory";
 import { vercelSandboxWriteFiles } from "@/lib/vercel-sandbox/ops/fs/write-files";
@@ -87,4 +88,22 @@ export async function runScript({
     });
   }
   const command = runScriptResult.data;
+
+  const collectOutputResult =
+    await vercelSandboxCollectFinishedCommandOutput(command);
+  if (!collectOutputResult.success) {
+    return createDetailedFailure({
+      error: collectOutputResult.error,
+      details: {
+        ...startingDetails,
+        children: [
+          makeTurnDirectoryResult,
+          writeScriptFileResult,
+          runScriptResult,
+          collectOutputResult,
+        ],
+      },
+    });
+  }
+  const output = collectOutputResult.data;
 }
