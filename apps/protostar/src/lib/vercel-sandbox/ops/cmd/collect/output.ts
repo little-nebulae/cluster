@@ -1,4 +1,7 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+} from "@little-nebulae/cluster-core";
 import type { CommandFinished } from "@vercel/sandbox";
 
 import {
@@ -12,7 +15,7 @@ import { vercelSandboxCollectFinishedCommandProperties } from "@/lib/vercel-sand
 
 export async function vercelSandboxCollectFinishedCommandOutput(
   command: CommandFinished,
-) {
+): AsyncDetailedResult<string, UnexpectedError<unknown, null>> {
   const details = {
     source:
       "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/cmd/collect/output.ts",
