@@ -1,4 +1,8 @@
-import type { ResultDetails } from "@little-nebulae/cluster-core";
+import type {
+  AsyncDetailedResult,
+  ResultDetails,
+  UnexpectedError,
+} from "@little-nebulae/cluster-core";
 import type { Except } from "type-fest";
 
 import {
@@ -26,7 +30,15 @@ export async function runScript({
   script,
   env = {},
   ...params
-}: RunScriptParams) {
+}: RunScriptParams): AsyncDetailedResult<
+  {
+    output: string;
+    exitCode: number;
+    cwd: string;
+    durationMs: number | undefined;
+  },
+  UnexpectedError<unknown, null>
+> {
   const turnName = new Date().toISOString();
   const turnPath =
     `${SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH}/${turnName}` as const;
