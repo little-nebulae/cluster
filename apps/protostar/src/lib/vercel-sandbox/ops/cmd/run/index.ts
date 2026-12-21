@@ -25,7 +25,7 @@ export async function vercelSandboxRunCommand({
 }): AsyncDetailedResult<CommandFinished, UnexpectedError<unknown, null>> {
   const details = {
     source:
-      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/run-command/index.ts",
+      "@little-nebulae/cluster-protostar/src/lib/vercel-sandbox/ops/cmd/run/index.ts",
     input: { sandboxName: sandbox.name, ...params },
   } satisfies ResultDetails;
 
