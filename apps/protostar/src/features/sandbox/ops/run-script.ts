@@ -9,10 +9,10 @@ import {
   createDetailedFailure,
   createDetailedSuccess,
 } from "@little-nebulae/cluster-core";
+import { posix } from "node:path";
 
 import type { VercelSandboxRunCommandParams } from "@/lib/vercel-sandbox/ops/cmd/run";
 
-import { SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH } from "@/features/sandbox/constants";
 import { vercelSandboxCollectFinishedCommandOutput } from "@/lib/vercel-sandbox/ops/cmd/collect/output";
 import { vercelSandboxRunCommand } from "@/lib/vercel-sandbox/ops/cmd/run";
 import { vercelSandboxMakeDirectory } from "@/lib/vercel-sandbox/ops/fs/make-directory";
@@ -22,7 +22,7 @@ export interface RunScriptParams extends Except<
   VercelSandboxRunCommandParams,
   "cmd" | "args"
 > {
-  script: string;
+  script: { path: `/protostar/.turns/${string}/script.js`; content: string };
 }
 
 export async function runScript({
@@ -39,21 +39,16 @@ export async function runScript({
   },
   UnexpectedError<unknown, null>
 > {
-  const turnName = new Date().toISOString();
-  const turnPath =
-    `${SANDBOX_DEFAULT_TURNS_DIRECTORY_ABSOLUTE_PATH}/${turnName}` as const;
-  const scriptPath = `${turnPath}/script.js` as const;
-
   const { name, status } = sandbox;
   const startingDetails = {
     source:
       "@little-nebulae/cluster-protostar/src/features/sandbox/ops/prepare.ts",
-    input: { sandbox: { name, status }, script, scriptPath, ...params },
+    input: { sandbox: { name, status }, script, ...params },
   } satisfies ResultDetails;
 
   const makeTurnDirectoryResult = await vercelSandboxMakeDirectory({
     sandbox,
-    path: turnPath,
+    path: posix.dirname(script.path),
     recursive: true,
   });
   if (!makeTurnDirectoryResult.success) {
@@ -67,8 +62,8 @@ export async function runScript({
     sandbox,
     files: [
       {
-        path: scriptPath,
-        content: script,
+        path: script.path,
+        content: script.content,
       },
     ],
   });
@@ -86,7 +81,7 @@ export async function runScript({
     sandbox,
     env,
     cmd: "node",
-    args: ["--input-type", "module", scriptPath],
+    args: ["--input-type", "module", script.path],
     ...params,
   });
   if (!runScriptResult.success) {
