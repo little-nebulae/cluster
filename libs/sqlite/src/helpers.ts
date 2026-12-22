@@ -17,7 +17,7 @@ export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
     .notNull()
     .$defaultFn(() => (uuidVersion === "7" ? randomUUIDv7() : randomUUID()))
     .$type<TBrand>();
-  return isPrimaryKey ? id.primaryKey() : id;
+  return isPrimaryKey ? id.primaryKey() : id.unique();
 }
 
 export const timestamps = {
