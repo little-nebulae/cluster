@@ -10,7 +10,7 @@ export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
 }: {
   name?: string;
   uuidVersion?: ExtractStrict<UuidVersion, "4" | "7">;
-}) {
+} = {}) {
   return text(name)
     .$defaultFn(() => (uuidVersion === "7" ? randomUUIDv7() : randomUUID()))
     .$type<TBrand>();
