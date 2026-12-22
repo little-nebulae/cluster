@@ -15,13 +15,13 @@
     "@tursodatabase/database": "0.8.4",
     "@vercel/sandbox": "catalog:",
     "arktype": "catalog:",
-    "drizzle-kit": "catalog:",
     "drizzle-orm": "catalog:"
   },
   "devDependencies": {
     "@little-nebulae/cluster-typescript-config": "workspace:*",
     "@oxc-node/cli": "catalog:",
     "@types/node": "catalog:",
+    "drizzle-kit": "catalog:",
     "type-fest": "catalog:",
     "typescript": "catalog:"
   }

@@ -263,9 +263,6 @@ importers:
       arktype:
         specifier: 'catalog:'
         version: 3.0.10
-      drizzle-kit:
-        specifier: 'catalog:'
-        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7))
       drizzle-orm:
         specifier: 'catalog:'
         version: 1.0.0-rc.6(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7)
@@ -279,6 +276,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      drizzle-kit:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7))
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
