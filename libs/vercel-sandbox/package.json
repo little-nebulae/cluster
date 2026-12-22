@@ -15,6 +15,9 @@
     "access": "public",
     "tag": "latest"
   },
+  "scripts": {
+    "test": "vitest run"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/cluster-core": "workspace:*",
