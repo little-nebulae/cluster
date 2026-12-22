@@ -441,6 +441,9 @@ importers:
       '@little-nebulae/cluster-uuid':
         specifier: workspace:*
         version: link:../uuid
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       arktype:
         specifier: 'catalog:'
         version: 3.0.10
