@@ -429,9 +429,6 @@ importers:
       '@arethetypeswrong/core':
         specifier: 'catalog:'
         version: 0.18.5
-      '@little-nebulae/cluster-core':
-        specifier: workspace:*
-        version: link:../core
       '@little-nebulae/cluster-tsdown-config':
         specifier: workspace:*
         version: link:../../configs/tsdown

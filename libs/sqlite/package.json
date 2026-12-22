@@ -21,7 +21,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
-    "@little-nebulae/cluster-core": "workspace:*",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
     "@little-nebulae/cluster-typescript-config": "workspace:*",
     "@little-nebulae/cluster-uuid": "workspace:*",
@@ -34,7 +33,6 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "@little-nebulae/cluster-core": "workspace:*",
     "@little-nebulae/cluster-uuid": "workspace:*",
     "@types/node": "^26.0.0",
     "arktype": "^3.0.0",
