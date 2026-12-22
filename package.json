@@ -14,7 +14,8 @@
     "build:all": "turbo run build",
     "protostar": "pnpm --filter @little-nebulae/cluster-protostar start",
     "try:core": "pnpm --filter @little-nebulae/cluster-core try",
-    "try:protostar": "pnpm --filter @little-nebulae/cluster-protostar try"
+    "try:protostar": "pnpm --filter @little-nebulae/cluster-protostar try",
+    "test": "turbo run test"
   },
   "devDependencies": {
     "oxfmt": "0.83.0",
