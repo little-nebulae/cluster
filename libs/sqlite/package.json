@@ -1,0 +1,36 @@
+{
+  "name": "@little-nebulae/cluster-sqlite",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:",
+    "@little-nebulae/cluster-core": "workspace:*",
+    "@little-nebulae/cluster-tsdown-config": "workspace:*",
+    "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "arktype": "catalog:",
+    "drizzle-orm": "catalog:",
+    "publint": "catalog:",
+    "tsdown": "catalog:",
+    "type-fest": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@little-nebulae/cluster-core": "workspace:*",
+    "arktype": "^3.0.0",
+    "drizzle-orm": "catalog:",
+    "type-fest": "^6.0.0"
+  }
+}

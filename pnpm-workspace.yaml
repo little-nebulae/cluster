@@ -9,6 +9,7 @@ catalog:
   "@oxc-node/cli": "1.0.4"
   "@types/node": 26.6.12
   arktype: 3.0.10
+  drizzle-orm: 1.0.0-rc.6
   publint: 0.3.25
   "ts-extras": 3.0.1
   tsdown: 0.23.10
