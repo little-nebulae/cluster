@@ -1,7 +1,7 @@
 import type { UuidString, UuidVersion } from "@little-nebulae/cluster-uuid";
 import type { ExtractStrict } from "type-fest";
 
-import { text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 import { randomUUID, randomUUIDv7 } from "node:crypto";
 
 export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
@@ -15,3 +15,13 @@ export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
     .$defaultFn(() => (uuidVersion === "7" ? randomUUIDv7() : randomUUID()))
     .$type<TBrand>();
 }
+
+export const timestamps = {
+  createdAt: integer({ mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: integer({ mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdateFn(() => new Date()),
+};
