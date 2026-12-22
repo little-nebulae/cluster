@@ -7,3 +7,6 @@ export const sandboxTable = sqliteTable("sandboxes", {
   id: createIdColumn<SandboxId>(),
   name: text("name").notNull().unique(),
 });
+
+export type SelectedSandbox = typeof sandboxTable.$inferSelect;
+export type InsertedSandbox = typeof sandboxTable.$inferInsert;
