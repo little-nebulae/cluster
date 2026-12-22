@@ -6,14 +6,17 @@ import { randomUUID, randomUUIDv7 } from "node:crypto";
 
 export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
   name = "id",
+  isPrimaryKey = true,
   uuidVersion = "7",
 }: {
   name?: string;
+  isPrimaryKey?: boolean;
   uuidVersion?: ExtractStrict<UuidVersion, "4" | "7">;
 } = {}) {
-  return text(name)
+  const id = text(name)
     .$defaultFn(() => (uuidVersion === "7" ? randomUUIDv7() : randomUUID()))
     .$type<TBrand>();
+  return isPrimaryKey ? id.primaryKey() : id;
 }
 
 export const timestamps = {
