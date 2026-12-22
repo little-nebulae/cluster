@@ -23,6 +23,7 @@
     "@little-nebulae/cluster-vitest-config": "workspace:*",
     "@types/node": "catalog:",
     "@vercel/sandbox": "catalog:",
+    "@vercel/sandbox-mock": "catalog:",
     "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
