@@ -14,6 +14,7 @@ export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
   uuidVersion?: ExtractStrict<UuidVersion, "4" | "7">;
 } = {}) {
   const id = text(name)
+    .notNull()
     .$defaultFn(() => (uuidVersion === "7" ? randomUUIDv7() : randomUUID()))
     .$type<TBrand>();
   return isPrimaryKey ? id.primaryKey() : id;
