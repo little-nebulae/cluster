@@ -6,7 +6,10 @@
   "scripts": {
     "start": "oxnode --env-file=.env.local ./src/index.ts",
     "try": "oxnode --env-file=.env.local ./src/try.ts",
-    "type:check": "tsc --noEmit"
+    "type:check": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
