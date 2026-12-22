@@ -32,7 +32,6 @@
   },
   "peerDependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
-    "@types/node": "^26.0.0",
     "@vercel/sandbox": "^5.0.0",
     "arktype": "^3.0.0",
     "type-fest": "^6.0.0"
