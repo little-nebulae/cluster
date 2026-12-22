@@ -15,6 +15,10 @@
     "access": "public",
     "tag": "latest"
   },
+  "scripts": {
+    "build": "tsdown",
+    "type:check": "tsc --noEmit"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
