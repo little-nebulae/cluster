@@ -6,7 +6,7 @@ const processEnv = SqliteEnvSchema.assert(process.env);
 
 export default defineConfig({
   out: "./drizzle",
-  schema: "./src/db/tables.ts",
+  schema: "./src/db/tables",
   dialect: "sqlite",
   dbCredentials: {
     url: processEnv.SQLITE_FILE_PATH,
