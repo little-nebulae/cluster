@@ -251,6 +251,9 @@ importers:
       '@little-nebulae/cluster-uuid':
         specifier: workspace:*
         version: link:../../libs/uuid
+      '@tursodatabase/database':
+        specifier: 0.8.4
+        version: 0.8.4
       '@vercel/sandbox':
         specifier: 'catalog:'
         version: 5.4.1
@@ -259,7 +262,7 @@ importers:
         version: 3.0.10
       drizzle-orm:
         specifier: 'catalog:'
-        version: 1.0.0-rc.6(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7)
+        version: 1.0.0-rc.6(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7)
     devDependencies:
       '@little-nebulae/cluster-typescript-config':
         specifier: workspace:*
@@ -488,7 +491,7 @@ importers:
         version: 3.0.10
       drizzle-orm:
         specifier: 'catalog:'
-        version: 1.0.0-rc.6(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7)
+        version: 1.0.0-rc.6(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7)
       publint:
         specifier: 'catalog:'
         version: 0.3.25
@@ -1187,6 +1190,34 @@ packages:
     resolution: {integrity: sha512-5/uqWt1QcGV9uMcIhAwVmr3iN4KiQNV6a16+MgXjl77Qqcg+guwerDfwvWoJ6vqEIz3oY6srD+NLbUWSNcGScQ==}
     cpu: [arm64]
     os: [win32]
+
+  '@tursodatabase/database-common@0.8.4':
+    resolution: {integrity: sha512-7GguqHmnZjnEzflnstsyT9boWOEi3huyeFusBS/xHnQ6OV1kYyA6ONamL9Xqsz9qQlNO9WaMmtxMiYvMiLoqeA==}
+
+  '@tursodatabase/database-darwin-arm64@0.8.4':
+    resolution: {integrity: sha512-9gD8DH/pH/ZXcwoDC95K9aPPAWIdGJk+RLTIiXLNLsi8MLJey0xQemqUKqEYuhm8VNy4+g67z9vmVb5YZCHHwA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@tursodatabase/database-linux-arm64-gnu@0.8.4':
+    resolution: {integrity: sha512-iUMQUzwbRDCfG3A9XJWC/MuGOQwhn6bZ+2koQ5LjQJltHqLeXsDn09/3pDaFczDmfSfjQW6Ab2QpQ5q4aG0MCQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tursodatabase/database-linux-x64-gnu@0.8.4':
+    resolution: {integrity: sha512-gGaS21vusrbJ3Aw6ZcgPrmE7LgHPjJibh2n3JHgmLTmNVq0enfbtNqmlm5X20Dw3OvTHR5WPd6blGvk9gpvorw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tursodatabase/database-win32-x64-msvc@0.8.4':
+    resolution: {integrity: sha512-85lyfmrtrberCfILhTTIME4VzjCNkLWZFMm9bYZKp1w7S2bwJ/Vl4UwXuhl7+vRVIJix1i7bn4wjBJ8k6sl82A==}
+    cpu: [x64]
+    os: [win32]
+
+  '@tursodatabase/database@0.8.4':
+    resolution: {integrity: sha512-jPkAsBhJg0pT4t/t/GARCQ2J+8/+I0znOpyM3BmwLIBR+u1dPYSBNetJdoQW+6sVULQsuYpEkjEU9SGQBwyz5g==}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -2794,6 +2825,29 @@ snapshots:
   '@turbo/windows-arm64@2.11.17':
     optional: true
 
+  '@tursodatabase/database-common@0.8.4': {}
+
+  '@tursodatabase/database-darwin-arm64@0.8.4':
+    optional: true
+
+  '@tursodatabase/database-linux-arm64-gnu@0.8.4':
+    optional: true
+
+  '@tursodatabase/database-linux-x64-gnu@0.8.4':
+    optional: true
+
+  '@tursodatabase/database-win32-x64-msvc@0.8.4':
+    optional: true
+
+  '@tursodatabase/database@0.8.4':
+    dependencies:
+      '@tursodatabase/database-common': 0.8.4
+    optionalDependencies:
+      '@tursodatabase/database-darwin-arm64': 0.8.4
+      '@tursodatabase/database-linux-arm64-gnu': 0.8.4
+      '@tursodatabase/database-linux-x64-gnu': 0.8.4
+      '@tursodatabase/database-win32-x64-msvc': 0.8.4
+
   '@tybys/wasm-util@0.10.5':
     dependencies:
       tslib: 2.9.1
@@ -3038,8 +3092,10 @@ snapshots:
 
   diff@8.0.4: {}
 
-  drizzle-orm@1.0.0-rc.6(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.6(@tursodatabase/database-common@0.8.4)(@tursodatabase/database@0.8.4)(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7):
     optionalDependencies:
+      '@tursodatabase/database': 0.8.4
+      '@tursodatabase/database-common': 0.8.4
       arktype: 3.0.10
       sql.js: 1.17.0
       zod: 4.6.7

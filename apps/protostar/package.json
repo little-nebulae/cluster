@@ -12,6 +12,7 @@
     "@little-nebulae/cluster-core": "workspace:*",
     "@little-nebulae/cluster-sqlite": "workspace:*",
     "@little-nebulae/cluster-uuid": "workspace:*",
+    "@tursodatabase/database": "0.8.4",
     "@vercel/sandbox": "catalog:",
     "arktype": "catalog:",
     "drizzle-orm": "catalog:"
