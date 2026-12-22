@@ -192,6 +192,9 @@ catalogs:
     '@types/node':
       specifier: 26.6.12
       version: 26.6.12
+    '@vercel/sandbox':
+      specifier: 5.4.1
+      version: 5.4.1
     arktype:
       specifier: 3.0.10
       version: 3.0.10
@@ -237,7 +240,7 @@ importers:
         specifier: workspace:*
         version: link:../../libs/core
       '@vercel/sandbox':
-        specifier: 5.4.1
+        specifier: 'catalog:'
         version: 5.4.1
       arktype:
         specifier: 'catalog:'
@@ -544,6 +547,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      '@vercel/sandbox':
+        specifier: 'catalog:'
+        version: 5.4.1
       arktype:
         specifier: 'catalog:'
         version: 3.0.10

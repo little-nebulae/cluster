@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
-    "@vercel/sandbox": "5.4.1",
+    "@vercel/sandbox": "catalog:",
     "arktype": "catalog:"
   },
   "devDependencies": {

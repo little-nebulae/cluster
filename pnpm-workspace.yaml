@@ -8,6 +8,7 @@ catalog:
   "@arethetypeswrong/core": 0.18.5
   "@oxc-node/cli": "1.0.4"
   "@types/node": 26.6.12
+  "@vercel/sandbox": 5.4.1
   arktype: 3.0.10
   drizzle-orm: 1.0.0-rc.6
   publint: 0.3.25
