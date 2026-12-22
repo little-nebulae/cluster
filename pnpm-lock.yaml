@@ -571,6 +571,9 @@ importers:
       '@little-nebulae/cluster-typescript-config':
         specifier: workspace:*
         version: link:../../configs/typescript
+      '@little-nebulae/cluster-vitest-config':
+        specifier: workspace:*
+        version: link:../../configs/vitest
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -592,6 +595,9 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12))
 
 packages:
 

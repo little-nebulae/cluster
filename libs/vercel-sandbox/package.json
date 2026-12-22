@@ -20,13 +20,15 @@
     "@little-nebulae/cluster-core": "workspace:*",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
     "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "@little-nebulae/cluster-vitest-config": "workspace:*",
     "@types/node": "catalog:",
     "@vercel/sandbox": "catalog:",
     "arktype": "catalog:",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "type-fest": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "@little-nebulae/cluster-core": "workspace:*",

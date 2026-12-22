@@ -1,9 +1,10 @@
 {
-  "extends": "@little-nebulae/cluster-typescript-config/node.json",
+  "extends": "@little-nebulae/cluster-typescript-config/base.json",
   "compilerOptions": {
+    "types": ["node", "vitest"],
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*", "tsdown.config.ts"]
+  "include": ["src/**/*", "tsdown.config.ts", "vitest.config.ts"]
 }
