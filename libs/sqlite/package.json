@@ -20,6 +20,7 @@
     "@little-nebulae/cluster-core": "workspace:*",
     "@little-nebulae/cluster-tsdown-config": "workspace:*",
     "@little-nebulae/cluster-typescript-config": "workspace:*",
+    "@little-nebulae/cluster-uuid": "workspace:*",
     "arktype": "catalog:",
     "drizzle-orm": "catalog:",
     "publint": "catalog:",
@@ -29,6 +30,7 @@
   },
   "peerDependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
+    "@little-nebulae/cluster-uuid": "workspace:*",
     "arktype": "^3.0.0",
     "drizzle-orm": "catalog:",
     "type-fest": "^6.0.0"
