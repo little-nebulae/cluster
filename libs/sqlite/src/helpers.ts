@@ -21,10 +21,10 @@ export function createIdColumn<TBrand extends UuidString<"4" | "7">>({
 }
 
 export const timestamps = {
-  createdAt: integer({ mode: "timestamp" })
+  createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()
     .$defaultFn(() => new Date()),
-  updatedAt: integer({ mode: "timestamp" })
+  updatedAt: integer("updated_at", { mode: "timestamp" })
     .notNull()
     .$defaultFn(() => new Date())
     .$onUpdateFn(() => new Date()),
