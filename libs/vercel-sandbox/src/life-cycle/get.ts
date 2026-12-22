@@ -12,30 +12,28 @@ export type VercelSandboxGetSandboxParams = NonNullable<
   Parameters<typeof Sandbox.get>[0]
 >;
 
-export async function vercelSandboxGetSandbox({
-  name,
-  resume = false,
-  ...params
-}: VercelSandboxGetSandboxParams) {
+export async function vercelSandboxGetSandbox(
+  params: VercelSandboxGetSandboxParams,
+) {
   const details = {
     source: "@little-nebulae/cluster-vercel-sandbox/src/life-cycle/get.ts",
     input: {
-      name,
-      resume,
-      hasOnResumeCallback: params.onResume !== undefined,
-      hasAbortSignal: params.signal !== undefined,
+      ...params,
+      fetch: params.fetch === undefined ? "UNDEFINED" : "REDACTED",
+      getAuthHeaders:
+        params.getAuthHeaders === undefined ? "UNDEFINED" : "REDACTED",
     },
   } satisfies ResultDetails;
 
   try {
-    const sandbox = await Sandbox.get({ name, resume, ...params });
+    const sandbox = await Sandbox.get(params);
     return createDetailedSuccess({ details, data: sandbox });
   } catch (error) {
     return createDetailedFailure({
       details,
       error: new UnexpectedError({
         message: composeErrorMessage({
-          operation: `get Vercel sandbox named ${name}`,
+          operation: `get Vercel sandbox named ${params.name}`,
         }),
         cause: error,
         meta: null,
