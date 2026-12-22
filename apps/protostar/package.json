@@ -15,6 +15,7 @@
     "@tursodatabase/database": "0.8.4",
     "@vercel/sandbox": "catalog:",
     "arktype": "catalog:",
+    "drizzle-kit": "catalog:",
     "drizzle-orm": "catalog:"
   },
   "devDependencies": {
