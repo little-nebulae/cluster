@@ -245,12 +245,21 @@ importers:
       '@little-nebulae/cluster-core':
         specifier: workspace:*
         version: link:../../libs/core
+      '@little-nebulae/cluster-sqlite':
+        specifier: workspace:*
+        version: link:../../libs/sqlite
+      '@little-nebulae/cluster-uuid':
+        specifier: workspace:*
+        version: link:../../libs/uuid
       '@vercel/sandbox':
         specifier: 'catalog:'
         version: 5.4.1
       arktype:
         specifier: 'catalog:'
         version: 3.0.10
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.6(arktype@3.0.10)(sql.js@1.17.0)(zod@4.6.7)
     devDependencies:
       '@little-nebulae/cluster-typescript-config':
         specifier: workspace:*

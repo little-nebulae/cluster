@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@little-nebulae/cluster-core": "workspace:*",
+    "@little-nebulae/cluster-sqlite": "workspace:*",
+    "@little-nebulae/cluster-uuid": "workspace:*",
     "@vercel/sandbox": "catalog:",
-    "arktype": "catalog:"
+    "arktype": "catalog:",
+    "drizzle-orm": "catalog:"
   },
   "devDependencies": {
     "@little-nebulae/cluster-typescript-config": "workspace:*",
