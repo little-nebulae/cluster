@@ -8,12 +8,16 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./dist/index.js",
+    ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public",
     "tag": "latest"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "type:check": "tsc --noEmit"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
