@@ -21,3 +21,25 @@ export const GetSubscriptionsToolInputSchema = type({
     }).default(() => ({})),
   }).default(() => ({})),
 });
+
+const SubscriptionStatusSchema = type.enumerated(
+  SUBSCRIPTION_STATUS_ENUM.ACTIVE,
+  SUBSCRIPTION_STATUS_ENUM.INACTIVE,
+);
+export const GetSubscriptionsToolOutputSchema = type.or(
+  {
+    success: "true",
+    data: type.Record("string", {
+      current: SubscriptionStatusSchema,
+      default: SubscriptionStatusSchema,
+    }),
+  },
+  {
+    success: "false",
+    error: {
+      code: "string.nonblank",
+      message: "string.nonblank",
+      meta: "object.json | null",
+    },
+  },
+);
