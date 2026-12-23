@@ -46,3 +46,6 @@ export const runTable = sqliteTable(
     ),
   ],
 );
+
+export type SelectedRun = typeof runTable.$inferSelect;
+export type InsertedRun = typeof runTable.$inferInsert;
