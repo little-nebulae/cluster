@@ -1,3 +1,4 @@
+import type { ToolCallPart } from "ai";
 import type { JsonObject } from "type-fest";
 
 import { tool } from "ai";
@@ -57,3 +58,8 @@ export const runScriptTool = tool({
   inputSchema: RunScriptToolInputSchema,
   outputSchema: RunScriptToolOutputSchema,
 });
+
+export interface RunScriptToolCallPart extends ToolCallPart {
+  name: "runScript";
+  args: RunScriptToolInput;
+}
