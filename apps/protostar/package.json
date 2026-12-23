@@ -17,6 +17,7 @@
     "@little-nebulae/cluster-uuid": "workspace:*",
     "@tursodatabase/database": "0.8.4",
     "@vercel/sandbox": "catalog:",
+    "ai": "catalog:",
     "arktype": "catalog:",
     "drizzle-orm": "catalog:"
   },
