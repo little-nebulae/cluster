@@ -3,11 +3,9 @@ import { type } from "arktype";
 
 import { WORKSPACE_DIRECTORY_PATH } from "@/constants";
 
-export const RUN_SCRIPT_TOOL_ENUM = {
-  TIMEOUT_MS: {
-    MAX: 300_000, // 5 minutes
-    DEFAULT: 180_000, // 3 minutes
-  },
+export const RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM = {
+  MAX: 300_000, // 5 minutes
+  DEFAULT: 180_000, // 3 minutes
 } as const;
 
 export const RunScriptToolInputSchema = type({
@@ -16,8 +14,8 @@ export const RunScriptToolInputSchema = type({
   "env?": "Record<string, string>",
   timeoutMs: type("number.integer")
     .moreThan(0)
-    .atMost(RUN_SCRIPT_TOOL_ENUM.TIMEOUT_MS.MAX)
-    .default(RUN_SCRIPT_TOOL_ENUM.TIMEOUT_MS.DEFAULT),
+    .atMost(RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM.MAX)
+    .default(RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM.DEFAULT),
 });
 export type RunScriptToolInput = typeof RunScriptToolInputSchema.infer;
 
