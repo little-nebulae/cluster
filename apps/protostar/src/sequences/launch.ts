@@ -10,6 +10,11 @@ import { Sandbox } from "@vercel/sandbox";
 import { desc } from "drizzle-orm";
 
 import { processEnv } from "@/config/env";
+import {
+  MANUAL_DIRECTORY_PATH,
+  RUNS_DIRECTORY_PATH,
+  WORKSPACE_DIRECTORY_PATH,
+} from "@/constants";
 import { db } from "@/db";
 import { sandboxTable } from "@/db/tables/sandbox";
 
@@ -39,7 +44,13 @@ export async function launch(): AsyncResult<
       projectId: processEnv.VERCEL_PROJECT_ID,
       token: processEnv.VERCEL_TOKEN,
     });
+
+    await sandbox.fs.mkdir(WORKSPACE_DIRECTORY_PATH, { recursive: true });
+    await sandbox.fs.mkdir(RUNS_DIRECTORY_PATH, { recursive: true });
+    await sandbox.fs.mkdir(MANUAL_DIRECTORY_PATH, { recursive: true });
+
     await db.insert(sandboxTable).values({ name: sandbox.name });
+
     return createSuccess(sandbox);
   } catch (error) {
     return createFailure(
