@@ -44,7 +44,7 @@ export async function launchSandbox(): AsyncDetailedResult<
     // Installation
     const installUtilitiesCommand = await sandbox.runCommand({
       cmd: "bash",
-      args: ["-c", "apt update && apt install curl git unzip"],
+      args: ["-c", "apt-get update && apt-get install -y curl git unzip"],
       sudo: true,
     });
     const installUtilitiesOutput = await installUtilitiesCommand.output("both");
