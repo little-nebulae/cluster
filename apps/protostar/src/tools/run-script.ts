@@ -23,7 +23,8 @@ export const RunScriptToolOutputSchema = type.or(
     success: "true",
     data: {
       exitCode: "number.integer",
-      output: "string",
+      stdout: "string",
+      stderr: "string",
       cwd: "string",
       durationMs: "number | undefined",
       startedAt: "string.date.iso",
