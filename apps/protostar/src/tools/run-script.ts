@@ -1,4 +1,3 @@
-import { Sandbox } from "@vercel/sandbox";
 import { tool } from "ai";
 import { type } from "arktype";
 
@@ -40,14 +39,8 @@ export const RunScriptToolOutputSchema = type.or(
   },
 );
 
-export const RunScriptToolContextSchema = type({
-  sandbox: type.instanceOf(Sandbox),
-  date: "Date",
-});
-
 export const runScriptTool = tool({
   description: "Run TypeScript code with Bun, blocking until completion.",
   inputSchema: RunScriptToolInputSchema,
   outputSchema: RunScriptToolOutputSchema,
-  contextSchema: RunScriptToolContextSchema,
 });
