@@ -34,6 +34,7 @@ export async function launchSandbox(): AsyncDetailedResult<
       teamId: processEnv.VERCEL_TEAM_ID,
       projectId: processEnv.VERCEL_PROJECT_ID,
       token: processEnv.VERCEL_TOKEN,
+      image: "vercel/sandbox/ubuntu",
     });
     console.log(`[SANDBOX]: Created ${sandbox.name} sandbox.`);
 
