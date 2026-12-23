@@ -6,16 +6,16 @@ packages:
   - libs/*
 catalog:
   "@arethetypeswrong/core": 0.18.5
-  "@oxc-node/cli": "1.0.4"
+  "@oxc-node/cli": "1.1.0"
   "@types/node": 26.6.12
   "@vercel/sandbox": 5.4.1
   "@vercel/sandbox-mock": 5.4.1
-  arktype: 3.0.10
+  arktype: 3.0.11
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
   publint: 0.3.25
   "ts-extras": 3.0.1
-  tsdown: 0.23.10
+  tsdown: 0.23.11
   type-fest: 6.0.3
   typescript: 7.1.2
   vitest: 5.1.2
