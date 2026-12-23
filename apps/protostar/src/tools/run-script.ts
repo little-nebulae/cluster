@@ -1,3 +1,5 @@
+import type { JsonObject } from "type-fest";
+
 import { tool } from "ai";
 import { type } from "arktype";
 
@@ -41,7 +43,9 @@ export const RunScriptToolOutputSchema = type.or(
     error: {
       code: "string.nonblank",
       message: "string.nonblank",
-      meta: "object.json | null",
+      meta: type(
+        "Record<string, string | number | boolean | null | object.json> | null",
+      ).as<JsonObject>(),
     },
   },
 );
