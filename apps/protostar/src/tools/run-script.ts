@@ -32,7 +32,7 @@ export const RunScriptToolOutputSchema = type.or(
       stdout: "string",
       stderr: "string",
       cwd: "string",
-      durationMs: "number | undefined",
+      durationMs: "number",
       startedAt: "string.date.iso",
     },
   },
