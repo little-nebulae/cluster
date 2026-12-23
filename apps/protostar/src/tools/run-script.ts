@@ -17,6 +17,7 @@ export const RunScriptToolInputSchema = type({
     .atMost(RUN_SCRIPT_TOOL_ENUM.TIMEOUT_MS.MAX)
     .default(RUN_SCRIPT_TOOL_ENUM.TIMEOUT_MS.DEFAULT),
 });
+export type RunScriptToolInput = typeof RunScriptToolInputSchema.infer;
 
 export const RunScriptToolOutputSchema = type.or(
   {
