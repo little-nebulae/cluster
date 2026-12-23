@@ -19,9 +19,14 @@ export const RunScriptToolInputSchema = type({
 });
 export type RunScriptToolInput = typeof RunScriptToolInputSchema.infer;
 
+export const RUN_SCRIPT_TOOL_STATUS_ENUM = {
+  FINISHED: "finished",
+  ERRORED: "errored",
+} as const;
+
 export const RunScriptToolOutputSchema = type.or(
   {
-    success: "true",
+    status: type.unit(RUN_SCRIPT_TOOL_STATUS_ENUM.FINISHED),
     data: {
       exitCode: "number.integer",
       stdout: "string",
@@ -32,7 +37,7 @@ export const RunScriptToolOutputSchema = type.or(
     },
   },
   {
-    success: "false",
+    status: type.unit(RUN_SCRIPT_TOOL_STATUS_ENUM.ERRORED),
     error: {
       code: "string.nonblank",
       message: "string.nonblank",
