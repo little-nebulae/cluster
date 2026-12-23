@@ -2,8 +2,8 @@ import { type } from "arktype";
 
 export const RUN_SCRIPT_TOOL_ENUM = {
   TIMEOUT_MS: {
-    MAX: 300_000,
-    DEFAULT: 60_000,
+    MAX: 300_000, // 5 minutes
+    DEFAULT: 180_000, // 3 minutes
   },
 } as const;
 
