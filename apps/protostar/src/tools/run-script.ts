@@ -6,6 +6,9 @@ import { type } from "arktype";
 
 import { WORKSPACE_DIRECTORY_PATH } from "@/constants";
 
+export const RUN_SCRIPT_TOOL_NAME = "runScript";
+export type RunScriptToolName = typeof RUN_SCRIPT_TOOL_NAME;
+
 export const RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM = {
   MAX: 300_000, // 5 minutes
   DEFAULT: 180_000, // 3 minutes
@@ -60,6 +63,6 @@ export const runScriptTool = tool({
 });
 
 export interface RunScriptToolCallPart extends ToolCallPart {
-  name: "runScript";
+  toolName: RunScriptToolName;
   args: RunScriptToolInput;
 }
