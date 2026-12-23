@@ -52,6 +52,7 @@ export const RunScriptToolOutputSchema = type.or(
 export type RunScriptToolOutput = typeof RunScriptToolOutputSchema.infer;
 
 export const runScriptTool = tool({
+  strict: true,
   description: "Run TypeScript code with Bun, blocking until completion.",
   inputSchema: RunScriptToolInputSchema,
   outputSchema: RunScriptToolOutputSchema,

@@ -7,6 +7,7 @@ export const ShutDownToolInputSchema = type({
 export type ShutDownToolInput = typeof ShutDownToolInputSchema.infer;
 
 export const shutDownTool = tool({
+  strict: true,
   description: "Stop operating",
   inputSchema: ShutDownToolInputSchema,
 });
