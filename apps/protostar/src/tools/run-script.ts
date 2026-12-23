@@ -1,3 +1,4 @@
+import { tool } from "ai";
 import { type } from "arktype";
 
 export const RUN_SCRIPT_TOOL_ENUM = {
@@ -37,3 +38,9 @@ export const RunScriptToolOutputSchema = type.or(
     },
   },
 );
+
+export const runScriptTool = tool({
+  description: "Run TypeScript code with Bun, blocking until completion.",
+  inputSchema: RunScriptToolInputSchema,
+  outputSchema: RunScriptToolOutputSchema,
+});
