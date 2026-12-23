@@ -1,6 +1,8 @@
 import { tool } from "ai";
 import { type } from "arktype";
 
+import { WORKSPACE_DIRECTORY_PATH } from "@/constants";
+
 export const RUN_SCRIPT_TOOL_ENUM = {
   TIMEOUT_MS: {
     MAX: 300_000, // 5 minutes
@@ -10,7 +12,7 @@ export const RUN_SCRIPT_TOOL_ENUM = {
 
 export const RunScriptToolInputSchema = type({
   script: "string.nonblank",
-  "cwd?": "string.nonblank",
+  cwd: type("string.nonblank").default(WORKSPACE_DIRECTORY_PATH),
   "env?": "Record<string, string>",
   timeoutMs: type("number.integer")
     .moreThan(0)
