@@ -16,3 +16,24 @@ export const RunScriptToolInputSchema = type({
     .atMost(RUN_SCRIPT_TOOL_ENUM.TIMEOUT_MS.MAX)
     .default(RUN_SCRIPT_TOOL_ENUM.TIMEOUT_MS.DEFAULT),
 });
+
+export const RunScriptToolOutputSchema = type.or(
+  {
+    success: "true",
+    data: {
+      exitCode: "number.integer",
+      output: "string",
+      cwd: "string",
+      durationMs: "number | undefined",
+      startedAt: "string.date.iso",
+    },
+  },
+  {
+    success: "false",
+    error: {
+      code: "string.nonblank",
+      message: "string.nonblank",
+      meta: "object.json | null",
+    },
+  },
+);
