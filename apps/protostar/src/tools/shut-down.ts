@@ -1,3 +1,5 @@
+import type { ToolCallPart } from "ai";
+
 import { tool } from "ai";
 import { type } from "arktype";
 
@@ -11,3 +13,8 @@ export const shutDownTool = tool({
   description: "Stop operating",
   inputSchema: ShutDownToolInputSchema,
 });
+
+export interface ShutDownToolCallPart extends ToolCallPart {
+  name: "shutDown";
+  args: ShutDownToolInput;
+}
