@@ -9,16 +9,19 @@ import {
 import { RunScriptToolInputSchema } from "@/schemas/tools/run-script/input";
 import { ShutDownToolInputSchema } from "@/schemas/tools/shut-down/input";
 
-const RunScriptToolCallPartSchema = type({
+const ToolCallPartSharedSchema = type({
   type: type.unit(MESSAGE_PART_TYPE_ENUM.TOOL_CALL),
   toolCallId: "string",
+});
+
+const RunScriptToolCallPartSchema = type({
+  "...": ToolCallPartSharedSchema,
   toolName: type.unit(RUN_SCRIPT_TOOL_NAME),
   input: RunScriptToolInputSchema,
 });
 
 const ShutDownToolCallPartSchema = type({
-  type: type.unit(MESSAGE_PART_TYPE_ENUM.TOOL_CALL),
-  toolCallId: "string",
+  "...": ToolCallPartSharedSchema,
   toolName: type.unit(SHUT_DOWN_TOOL_NAME),
   input: ShutDownToolInputSchema,
 });
