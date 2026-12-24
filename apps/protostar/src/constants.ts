@@ -12,3 +12,8 @@ export const MESSAGE_PART_TYPE_ENUM = {
   TOOL_CALL: "tool-call",
   TOOL_RESULT: "tool-result",
 } as const;
+
+export const RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM = {
+  MAX: 300_000, // 5 minutes
+  DEFAULT: 180_000, // 3 minutes
+} as const;
