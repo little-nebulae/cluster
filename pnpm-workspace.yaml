@@ -10,7 +10,7 @@ catalog:
   "@types/node": 26.6.12
   "@vercel/sandbox": 5.4.1
   "@vercel/sandbox-mock": 5.4.1
-  ai: 7.1.17
+  ai: 7.1.18
   arktype: 3.0.11
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
