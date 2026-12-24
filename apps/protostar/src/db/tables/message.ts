@@ -1,8 +1,8 @@
 import { createIdColumn, timestamps } from "@little-nebulae/cluster-sqlite";
 import { sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-import type { AssistantContent } from "@/schemas/message/assistant";
-import type { ToolContent } from "@/schemas/message/tool";
+import type { AssistantMessageContent } from "@/schemas/message/assistant";
+import type { ToolMessageContent } from "@/schemas/message/tool";
 import type { MessageId } from "@/types";
 
 import { MESSAGE_ROLE_ENUM } from "@/constants";
@@ -18,7 +18,7 @@ export const messageTable = sqliteTable("messages", {
   }).notNull(),
   content: text("content", { mode: "json" })
     .notNull()
-    .$type<string | AssistantContent | ToolContent>(),
+    .$type<string | AssistantMessageContent | ToolMessageContent>(),
   ...timestamps,
 });
 

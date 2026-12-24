@@ -27,13 +27,14 @@ const ShutDownToolCallPartSchema = type({
   input: ShutDownToolInputSchema,
 });
 
-const AssistantContentSchema = type
+const AssistantMessageContentSchema = type
   .or(RunScriptToolCallPartSchema, ShutDownToolCallPartSchema)
   .array();
-export type AssistantContent = typeof AssistantContentSchema.infer;
+export type AssistantMessageContent =
+  typeof AssistantMessageContentSchema.infer;
 
 export const AssistantMessageSchema = type({
   "...": MessageSharedSchema,
   role: type.unit(MESSAGE_ROLE_ENUM.ASSISTANT),
-  content: AssistantContentSchema,
+  content: AssistantMessageContentSchema,
 });

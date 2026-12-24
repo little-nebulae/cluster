@@ -52,13 +52,13 @@ const ShutDownToolResultPartSchema = type({
   ),
 });
 
-const ToolContentSchema = type
+const ToolMessageContentSchema = type
   .or(RunScriptToolResultPartSchema, ShutDownToolResultPartSchema)
   .array();
-export type ToolContent = typeof ToolMessageSchema.infer;
+export type ToolMessageContent = typeof ToolMessageContentSchema.infer;
 
 export const ToolMessageSchema = type({
   "...": MessageSharedSchema,
   role: type.unit(MESSAGE_ROLE_ENUM.TOOL),
-  content: ToolContentSchema,
+  content: ToolMessageContentSchema,
 });
