@@ -2,6 +2,7 @@ import { type } from "arktype";
 
 import {
   MESSAGE_PART_TYPE_ENUM,
+  MESSAGE_ROLE_ENUM,
   RUN_SCRIPT_TOOL_NAME,
   SHUT_DOWN_TOOL_NAME,
 } from "@/constants";
@@ -20,4 +21,14 @@ const ShutDownToolCallPartSchema = type({
   toolCallId: "string",
   toolName: type.unit(SHUT_DOWN_TOOL_NAME),
   input: ShutDownToolInputSchema,
+});
+
+const ToolCallPartSchema = type.or(
+  RunScriptToolCallPartSchema,
+  ShutDownToolCallPartSchema,
+);
+
+export const AssistantMessageSchema = type({
+  role: type.unit(MESSAGE_ROLE_ENUM.ASSISTANT),
+  content: ToolCallPartSchema.array(),
 });
