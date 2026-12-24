@@ -5,6 +5,7 @@ packages:
   - configs/*
   - libs/*
 catalog:
+  "@ai-sdk/groq": 4.0.101
   "@arethetypeswrong/core": 0.18.5
   "@oxc-node/cli": "1.1.0"
   "@types/node": 26.6.12
