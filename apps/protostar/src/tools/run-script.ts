@@ -64,5 +64,5 @@ export const runScriptTool = tool({
 
 export interface RunScriptToolCallPart extends ToolCallPart {
   toolName: RunScriptToolName;
-  args: RunScriptToolInput;
+  input: RunScriptToolInput;
 }
