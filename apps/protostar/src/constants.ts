@@ -13,6 +13,11 @@ export const MESSAGE_PART_TYPE_ENUM = {
   TOOL_RESULT: "tool-result",
 } as const;
 
+export const TOOL_RESULT_OUTPUT_TYPE_ENUM = {
+  JSON: "json",
+  ERROR_JSON: "error-json",
+} as const;
+
 export const RUN_SCRIPT_TOOL_NAME = "runScript";
 export const RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM = {
   MAX: 300_000, // 5 minutes
