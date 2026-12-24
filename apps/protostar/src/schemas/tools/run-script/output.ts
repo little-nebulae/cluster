@@ -9,6 +9,7 @@ export const RunScriptToolDataSchema = type({
   durationMs: "number",
   startedAt: "string.date.iso",
 });
+export type RunScriptToolData = typeof RunScriptToolDataSchema.infer;
 
 export const RunScriptToolErrorSchema = type({
   code: type.unit(UNEXPECTED_ERROR_CODE),
