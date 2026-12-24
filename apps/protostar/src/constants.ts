@@ -7,6 +7,7 @@ export const MANUAL_DIRECTORY_PATH = `${LIBRARY_DIRECTORY_PATH}/manual`;
 export const MESSAGE_ROLE_ENUM = {
   SYSTEM: "system",
   ASSISTANT: "assistant",
+  TOOL: "tool",
 } as const;
 export const MESSAGE_PART_TYPE_ENUM = {
   TOOL_CALL: "tool-call",

@@ -2,10 +2,12 @@ import { type } from "arktype";
 
 import {
   MESSAGE_PART_TYPE_ENUM,
+  MESSAGE_ROLE_ENUM,
   RUN_SCRIPT_TOOL_NAME,
   SHUT_DOWN_TOOL_NAME,
   TOOL_RESULT_OUTPUT_TYPE_ENUM,
 } from "@/constants";
+import { MessageSharedSchema } from "@/schemas/message/shared";
 import {
   RunScriptToolErrorOutputSchema,
   RunScriptToolJsonOutputSchema,
@@ -48,4 +50,15 @@ const ShutDownToolResultPartSchema = type({
       value: ShutDownToolErrorOutputSchema,
     },
   ),
+});
+
+const ToolResultPartSchema = type.or(
+  RunScriptToolResultPartSchema,
+  ShutDownToolResultPartSchema,
+);
+
+export const ToolMessageSchema = type({
+  "...": MessageSharedSchema,
+  role: type.unit(MESSAGE_ROLE_ENUM.TOOL),
+  content: ToolResultPartSchema.array(),
 });
