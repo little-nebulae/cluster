@@ -1,7 +1,7 @@
 import { UNEXPECTED_ERROR_CODE } from "@little-nebulae/cluster-core";
 import { type } from "arktype";
 
-export const RunScriptToolJsonOutputSchema = type({
+export const RunScriptToolDataSchema = type({
   exitCode: "number.integer",
   stdout: "string",
   stderr: "string",
@@ -10,7 +10,7 @@ export const RunScriptToolJsonOutputSchema = type({
   startedAt: "string.date.iso",
 });
 
-export const RunScriptToolErrorOutputSchema = type({
+export const RunScriptToolErrorSchema = type({
   code: type.unit(UNEXPECTED_ERROR_CODE),
   message: "string.nonblank",
 });
