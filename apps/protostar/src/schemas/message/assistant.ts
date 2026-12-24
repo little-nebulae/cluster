@@ -6,6 +6,7 @@ import {
   RUN_SCRIPT_TOOL_NAME,
   SHUT_DOWN_TOOL_NAME,
 } from "@/constants";
+import { MessageSharedSchema } from "@/schemas/message/shared";
 import { RunScriptToolInputSchema } from "@/schemas/tools/run-script/input";
 import { ShutDownToolInputSchema } from "@/schemas/tools/shut-down/input";
 
@@ -32,6 +33,7 @@ const ToolCallPartSchema = type.or(
 );
 
 export const AssistantMessageSchema = type({
+  "...": MessageSharedSchema,
   role: type.unit(MESSAGE_ROLE_ENUM.ASSISTANT),
   content: ToolCallPartSchema.array(),
 });
