@@ -3,6 +3,7 @@ import type { Tagged } from "type-fest";
 
 import { type } from "arktype";
 
+import { MESSAGE_ROLE_ENUM } from "@/constants";
 import {
   RUN_SCRIPT_TOOL_NAME,
   RunScriptToolInputSchema,
@@ -14,11 +15,6 @@ import {
 
 export type MessageId = Tagged<UuidString<"7">, "MessageId">;
 export const MessageIdSchema = type("string.uuid.v7").as<MessageId>();
-
-export const MESSAGE_ROLE_ENUM = {
-  SYSTEM: "system",
-  ASSISTANT: "assistant",
-} as const;
 
 export const SystemMessageSchema = type({
   id: MessageIdSchema,
