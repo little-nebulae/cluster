@@ -27,9 +27,10 @@ const ShutDownToolCallPartSchema = type({
   input: ShutDownToolInputSchema,
 });
 
-export const AssistantContentSchema = type
+const AssistantContentSchema = type
   .or(RunScriptToolCallPartSchema, ShutDownToolCallPartSchema)
   .array();
+export type AssistantContent = typeof AssistantContentSchema.infer;
 
 export const AssistantMessageSchema = type({
   "...": MessageSharedSchema,
