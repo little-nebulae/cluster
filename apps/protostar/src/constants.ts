@@ -18,3 +18,5 @@ export const RUN_SCRIPT_TOOL_TIMEOUT_MS_ENUM = {
   MAX: 300_000, // 5 minutes
   DEFAULT: 180_000, // 3 minutes
 } as const;
+
+export const SHUT_DOWN_TOOL_NAME = "shutDown";

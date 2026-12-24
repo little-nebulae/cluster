@@ -1,11 +1,23 @@
 import { type } from "arktype";
 
-import { MESSAGE_PART_TYPE_ENUM, RUN_SCRIPT_TOOL_NAME } from "@/constants";
+import {
+  MESSAGE_PART_TYPE_ENUM,
+  RUN_SCRIPT_TOOL_NAME,
+  SHUT_DOWN_TOOL_NAME,
+} from "@/constants";
 import { RunScriptToolInputSchema } from "@/schemas/tools/run-script/input";
+import { ShutDownToolInputSchema } from "@/schemas/tools/shut-down/input";
 
 const RunScriptToolCallPartSchema = type({
   type: type.unit(MESSAGE_PART_TYPE_ENUM.TOOL_CALL),
   toolCallId: "string",
   toolName: type.unit(RUN_SCRIPT_TOOL_NAME),
   input: RunScriptToolInputSchema,
+});
+
+const ShutDownToolCallPartSchema = type({
+  type: type.unit(MESSAGE_PART_TYPE_ENUM.TOOL_CALL),
+  toolCallId: "string",
+  toolName: type.unit(SHUT_DOWN_TOOL_NAME),
+  input: ShutDownToolInputSchema,
 });
