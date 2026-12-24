@@ -8,3 +8,7 @@ export const MESSAGE_ROLE_ENUM = {
   SYSTEM: "system",
   ASSISTANT: "assistant",
 } as const;
+export const MESSAGE_PART_TYPE_ENUM = {
+  TOOL_CALL: "tool-call",
+  TOOL_RESULT: "tool-result",
+} as const;

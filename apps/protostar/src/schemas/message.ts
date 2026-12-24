@@ -3,7 +3,7 @@ import type { Tagged } from "type-fest";
 
 import { type } from "arktype";
 
-import { MESSAGE_ROLE_ENUM } from "@/constants";
+import { MESSAGE_PART_TYPE_ENUM, MESSAGE_ROLE_ENUM } from "@/constants";
 import {
   RUN_SCRIPT_TOOL_NAME,
   RunScriptToolInputSchema,
@@ -25,7 +25,7 @@ export const SystemMessageSchema = type({
 });
 export type SystemMessage = typeof SystemMessageSchema.infer;
 
-const ToolCallPartTypeSchema = type("'tool-call'");
+const ToolCallPartTypeSchema = type.unit(MESSAGE_PART_TYPE_ENUM.TOOL_CALL);
 
 const RunScriptToolCallPartSchema = type({
   type: ToolCallPartTypeSchema,
