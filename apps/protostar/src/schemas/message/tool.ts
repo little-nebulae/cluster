@@ -36,6 +36,8 @@ const RunScriptToolResultPartSchema = type({
     },
   ),
 });
+export type RunScriptToolResultPart =
+  typeof RunScriptToolResultPartSchema.infer;
 
 const ShutDownToolResultPartSchema = type({
   "...": ToolResultPartSharedSchema,
@@ -51,6 +53,7 @@ const ShutDownToolResultPartSchema = type({
     },
   ),
 });
+export type ShutDownToolResultPart = typeof ShutDownToolResultPartSchema.infer;
 
 const ToolMessageContentSchema = type
   .or(RunScriptToolResultPartSchema, ShutDownToolResultPartSchema)

@@ -20,12 +20,14 @@ const RunScriptToolCallPartSchema = type({
   toolName: type.unit(RUN_SCRIPT_TOOL_NAME),
   input: RunScriptToolInputSchema,
 });
+export type RunScriptToolCallPart = typeof RunScriptToolCallPartSchema.infer;
 
 const ShutDownToolCallPartSchema = type({
   "...": ToolCallPartSharedSchema,
   toolName: type.unit(SHUT_DOWN_TOOL_NAME),
   input: ShutDownToolInputSchema,
 });
+export type ShutDownToolCallPart = typeof ShutDownToolCallPartSchema.infer;
 
 const AssistantMessageContentSchema = type
   .or(RunScriptToolCallPartSchema, ShutDownToolCallPartSchema)

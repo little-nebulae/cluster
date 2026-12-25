@@ -15,15 +15,17 @@ import { RunScriptToolDataSchema } from "@/schemas/tools/run-script/output";
 
 interface RunScriptParams extends RunScriptToolInput {
   sandbox: Sandbox;
+  toolCallId: string;
 }
 
 export async function runScript({
   sandbox,
   script,
+  toolCallId,
   ...params
 }: RunScriptParams): AsyncResult<
-  RunScriptToolData,
-  UnexpectedError<unknown, null>
+  { value: RunScriptToolData; meta: { toolCallId: string } },
+  UnexpectedError<unknown, { toolCallId: string }>
 > {
   try {
     const command = await sandbox.runCommand({
@@ -37,8 +39,8 @@ export async function runScript({
       command.stderr(),
     ]);
 
-    return createSuccess(
-      RunScriptToolDataSchema.from({
+    return createSuccess({
+      value: RunScriptToolDataSchema.from({
         exitCode: command.exitCode,
         stdout,
         stderr,
@@ -46,13 +48,14 @@ export async function runScript({
         durationMs: command.durationMs!,
         startedAt: new Date(command.startedAt).toISOString(),
       }),
-    );
+      meta: { toolCallId },
+    });
   } catch (cause) {
     return createFailure(
       new UnexpectedError({
         message: composeErrorMessage({ operation: "run script" }),
         cause,
-        meta: null,
+        meta: { toolCallId },
       }),
     );
   }
