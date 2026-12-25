@@ -11,34 +11,24 @@ import {
 import type { RunScriptToolInput } from "@/schemas/tools/run-script/input";
 import type { RunScriptToolData } from "@/schemas/tools/run-script/output";
 
-import { RUNS_DIRECTORY_PATH } from "@/constants";
 import { RunScriptToolDataSchema } from "@/schemas/tools/run-script/output";
 
 interface RunScriptParams extends RunScriptToolInput {
   sandbox: Sandbox;
-  createdAt: Date;
 }
 
 export async function runScript({
   sandbox,
-  createdAt,
   script,
   ...params
 }: RunScriptParams): AsyncResult<
   RunScriptToolData,
   UnexpectedError<unknown, null>
 > {
-  const runDirPath = `${RUNS_DIRECTORY_PATH}/${createdAt.toISOString().replaceAll(":", "-")}`;
-
   try {
-    await sandbox.mkDir(runDirPath);
-
-    const scriptPath = `${runDirPath}/script.ts`;
-    await sandbox.writeFiles([{ path: scriptPath, content: script }]);
-
     const command = await sandbox.runCommand({
       cmd: "bun",
-      args: [scriptPath],
+      args: ["--eval", script],
       ...params,
     });
 
@@ -47,23 +37,16 @@ export async function runScript({
       command.stderr(),
     ]);
 
-    const data = RunScriptToolDataSchema.from({
-      exitCode: command.exitCode,
-      stdout,
-      stderr,
-      cwd: command.cwd,
-      durationMs: command.durationMs!,
-      startedAt: new Date(command.startedAt).toISOString(),
-    });
-
-    await sandbox.writeFiles([
-      {
-        path: `${runDirPath}/data.json`,
-        content: JSON.stringify(data, null, 2),
-      },
-    ]);
-
-    return createSuccess(data);
+    return createSuccess(
+      RunScriptToolDataSchema.from({
+        exitCode: command.exitCode,
+        stdout,
+        stderr,
+        cwd: command.cwd,
+        durationMs: command.durationMs!,
+        startedAt: new Date(command.startedAt).toISOString(),
+      }),
+    );
   } catch (cause) {
     return createFailure(
       new UnexpectedError({
